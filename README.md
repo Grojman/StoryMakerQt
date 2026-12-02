@@ -12,11 +12,11 @@ place. Free, offline, for Windows and Linux.
 
 ## Building
 
-You need CMake 3.16+, a C++17 compiler, Qt 6 (Widgets, Svg, Linguist tools, Test) and
+You need CMake 3.16+, a C++17 compiler, Qt 6.9+ (Widgets, Svg, Linguist tools, Test) and
 [QuaZip](https://github.com/stachenov/quazip) for Qt 6. Hunspell is optional and enables spell
 checking.
 
-On recent Debian/Ubuntu:
+On a Debian/Ubuntu release that ships Qt 6.9 or later:
 
 ```
 sudo apt install cmake g++ qt6-base-dev qt6-svg-dev qt6-tools-dev qt6-l10n-tools \

@@ -27,7 +27,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: jurplel/install-qt-action@v4
         with:
-          version: 6.8.3
+          version: 6.10.2
           modules: qt5compat  # needed by QuaZip
           cache: true
       - name: Install libraries and tools

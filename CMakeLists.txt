@@ -9,7 +9,7 @@ set(CMAKE_AUTOUIC ON)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-find_package(Qt6 REQUIRED COMPONENTS Widgets Svg) # Svg: needed for QIcon to load the .svg icons in assets/assets.qrc
+find_package(Qt6 6.9 REQUIRED COMPONENTS Widgets Svg) # Svg: needed for QIcon to load the .svg icons in assets/assets.qrc
 find_package(QuaZip-Qt6 REQUIRED)
 
 qt_standard_project_setup()

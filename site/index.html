@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StoryMaker: a writing studio for novelists</title>
+<meta name="description" content="Write your novel with its characters, locations, timeline, plots and notes in one place. Free and open source, for Windows and Linux.">
+<meta property="og:title" content="StoryMaker">
+<meta property="og:description" content="A free writing studio for novelists, for Windows and Linux.">
+<meta property="og:image" content="https://grojman.github.io/StoryMakerQt/img/editor-dark.png">
+<link rel="icon" href="img/favicon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="wrap top">
+  <a class="brand" href="./"><img src="img/icon.png" alt="" width="36" height="36">StoryMaker</a>
+  <nav>
+    <a href="#download">Download</a>
+    <a href="https://github.com/Grojman/StoryMakerQt/blob/main/docs/USER_GUIDE.md">User guide</a>
+    <a href="https://github.com/Grojman/StoryMakerQt">Source</a>
+  </nav>
+</header>
+
+<main>
+  <section class="wrap hero">
+    <h1>Your whole novel, in one file.</h1>
+    <p class="lead">StoryMaker keeps the manuscript next to its characters, locations, timeline, plots and notes. It works offline, and your books stay on your computer.</p>
+    <p class="actions">
+      <a class="button" data-os="windows" href="https://github.com/Grojman/StoryMakerQt/releases/latest/download/StoryMaker-Windows-Setup.exe">Download for Windows</a>
+      <a class="button" data-os="linux" href="https://github.com/Grojman/StoryMakerQt/releases/latest/download/StoryMaker-Linux-x86_64.AppImage">Download for Linux</a>
+    </p>
+    <p class="small">Free and open source. 64-bit Windows 10 or later, or 64-bit Linux.</p>
+    <picture>
+      <source srcset="img/editor-dark.png" media="(prefers-color-scheme: dark)">
+      <img class="shot" src="img/editor-light.png" width="1280" height="800" alt="The chapter editor: a list of chapters with coloured status dots on the left, and the open chapter's text on the right.">
+    </picture>
+  </section>
+
+  <section class="wrap">
+    <div class="feature">
+      <div>
+        <h2>Know your cast</h2>
+        <p>Give every character and location a sheet with a portrait, tags and any details you care about. Open one beside the chapter you are writing; the people it mentions come first.</p>
+      </div>
+      <img class="shot" loading="lazy" src="img/characters-dark.png" width="1280" height="800" alt="A character sheet with name, tags, custom details, description, personality and objectives.">
+    </div>
+    <div class="feature flip">
+      <div>
+        <h2>Think on a board</h2>
+        <p>Pin ideas to a notes board and connect them. Lay chapters and events out on a timeline, and follow each subplot from planned to resolved.</p>
+      </div>
+      <img class="shot" loading="lazy" src="img/notes-dark.png" width="1280" height="800" alt="The notes board, with four coloured notes connected by lines.">
+    </div>
+    <dl class="list">
+      <div><dt>Write without distractions</dt><dd>Full-screen focus mode, spell checking, find and replace, and live word counts.</dd></div>
+      <div><dt>Keep your work safe</dt><dd>Autosave, crash recovery, and a dated backup each time you open a book.</dd></div>
+      <div><dt>Bring in a draft</dt><dd>Import Word, Markdown or plain text, split into chapters at the headings.</dd></div>
+      <div><dt>Send it out</dt><dd>Export to EPUB, PDF, or a Word file in standard manuscript format.</dd></div>
+      <div><dt>Track your progress</dt><dd>Set daily, weekly or monthly goals and see them on a graph.</dd></div>
+      <div><dt>Use your language</dt><dd>English, Spanish and Arabic, with light, dark, sepia and high-contrast themes.</dd></div>
+    </dl>
+  </section>
+
+  <section class="band" id="download">
+    <div class="wrap">
+      <h2>Download</h2>
+      <div class="downloads">
+        <article>
+          <h3>Windows</h3>
+          <p><a class="button" href="https://github.com/Grojman/StoryMakerQt/releases/latest/download/StoryMaker-Windows-Setup.exe">Installer (.exe)</a></p>
+          <p><a href="https://github.com/Grojman/StoryMakerQt/releases/latest/download/StoryMaker-Windows-portable.zip">Portable version (.zip)</a>: unzip it and run <code>StoryMakerQt.exe</code>.</p>
+          <p class="small">The installer is not signed yet, so Windows may show “Windows protected your PC”. To continue, choose <b>More info</b>, then <b>Run anyway</b>.</p>
+        </article>
+        <article>
+          <h3>Linux</h3>
+          <p><a class="button" href="https://github.com/Grojman/StoryMakerQt/releases/latest/download/StoryMaker-Linux-x86_64.AppImage">AppImage (x86_64)</a></p>
+          <p>Nothing to install. Make it executable, then run it:</p>
+          <pre><code>chmod +x StoryMaker-Linux-x86_64.AppImage
+./StoryMaker-Linux-x86_64.AppImage</code></pre>
+          <p class="small">Needs a distribution from 2022 or later, such as Ubuntu 22.04, Debian 12 or Fedora 36.</p>
+        </article>
+      </div>
+      <p class="small"><a href="https://github.com/Grojman/StoryMakerQt/releases">All versions and checksums</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap small">
+  <p>StoryMaker is free software under the <a href="https://github.com/Grojman/StoryMakerQt/blob/main/LICENSE">GNU GPL v3</a>. Found a problem? <a href="https://github.com/Grojman/StoryMakerQt/issues">Report it on GitHub</a>.</p>
+</footer>
+
+<script>
+  // Puts the visitor's own system first; both buttons work without this.
+  const os = /Windows/.test(navigator.userAgent) ? 'windows'
+    : /Linux/.test(navigator.userAgent) && !/Android/.test(navigator.userAgent) ? 'linux' : '';
+  if (os) document.querySelectorAll('[data-os]').forEach(a => {
+    if (a.dataset.os !== os) { a.classList.add('secondary'); a.parentNode.append(a); }
+  });
+</script>
+</body>
+</html>

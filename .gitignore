@@ -1,0 +1,9 @@
+build/
+build-*/
+CMakeLists.txt.user
+*.user
+
+.qtcreator/
+*.AppImage
+AppDir/
+dist/

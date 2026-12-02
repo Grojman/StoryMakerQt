@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="43.657776"
+   height="51.09547"
+   viewBox="0 0 11.55112 13.51901"
+   version="1.1"
+   id="svg1"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs1" />
+  <g
+     id="layer5"
+     transform="translate(-36.572564,-1.4774784)">
+    <path
+       style="fill:#212529;fill-opacity:0.980392;stroke:#000000;stroke-width:0.3;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:14.7;paint-order:markers fill stroke"
+       d="M 36.72698,14.846489 H 47.973685 V 1.6274784 H 36.722567 Z"
+       id="path3" />
+    <path
+       style="fill:#dee2e6;fill-opacity:1;stroke:#c1c7ce;stroke-width:0.362904;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:14.7;stroke-opacity:1;paint-order:markers fill stroke"
+       d="m 39.554185,12.300273 c 0,0 -0.657767,-4.8845156 2.798141,-4.8832086 3.455908,0.0013 2.793235,4.8832086 2.793235,4.8832086"
+       id="path6" />
+    <circle
+       style="fill:#dee2e6;fill-opacity:1;stroke:#c1c7ce;stroke-width:0.3;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:14.7;stroke-opacity:1;paint-order:markers fill stroke"
+       id="path7"
+       cx="42.33514"
+       cy="4.9129696"
+       r="1.5555356" />
+  </g>
+</svg>

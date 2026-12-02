@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="43.657776"
+   height="51.095482"
+   viewBox="0 0 11.55112 13.519013"
+   version="1.1"
+   id="svg1"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs1" />
+  <g
+     id="layer7"
+     transform="translate(-53.710417,-7.9375001)">
+    <path
+       style="fill:#212529;fill-opacity:0.980392;stroke:#000000;stroke-width:0.3;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:14.7;paint-order:markers fill stroke"
+       d="M 53.86483,21.306512 H 65.111535 V 8.0875 H 53.860417 Z"
+       id="path3-8" />
+    <path
+       style="fill:#000000;fill-opacity:0;stroke:#c1c7ce;stroke-width:0.3;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:14.7;stroke-opacity:1;paint-order:markers fill stroke"
+       d="m 58.610415,12.62484 -1.280594,3.524502"
+       id="path4" />
+    <path
+       style="fill:#000000;fill-opacity:0;stroke:#c1c7ce;stroke-width:0.3;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:14.7;stroke-opacity:1;paint-order:markers fill stroke"
+       d="m 59.57971,17.761353 2.830518,-1.686078"
+       id="path9" />
+    <path
+       style="fill:#000000;fill-opacity:0;stroke:#c1c7ce;stroke-width:0.3;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:14.7;stroke-opacity:1;paint-order:markers fill stroke"
+       d="m 60.802498,11.5361 1.60773,2.452503"
+       id="path11" />
+    <rect
+       style="fill:#dbd216;fill-opacity:1;stroke:#89810f;stroke-width:0.299998;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:14.7;stroke-opacity:1;paint-order:markers fill stroke"
+       id="rect1"
+       width="4.4997797"
+       height="3.2240214"
+       x="55.079933"
+       y="16.149342"
+       ry="0.2" />
+    <rect
+       style="fill:#46d2d6;fill-opacity:1;stroke:#2cc0c3;stroke-width:0.299998;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:14.7;stroke-opacity:1;paint-order:markers fill stroke"
+       id="rect2"
+       width="4.3841605"
+       height="2.1774783"
+       x="56.418335"
+       y="10.447361"
+       ry="0.2" />
+    <rect
+       style="fill:#f11e1e;fill-opacity:0.996078;stroke:#b80c0c;stroke-width:0.299998;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:14.7;stroke-opacity:0.994962;paint-order:markers fill stroke"
+       id="rect3"
+       width="3.377965"
+       height="2.0866714"
+       x="60.721245"
+       y="13.988604"
+       ry="0.2" />
+  </g>
+</svg>

@@ -1,0 +1,34 @@
+{
+    "name": "Dark",
+    "isDark": true,
+    "titleFontFamily": "Libre Baskerville",
+    "bodyFontFamily": "Sono",
+    "palette": {
+        "window": "#212529",
+        "windowText": "#F8F9FA",
+        "base": "#2B3035",
+        "alternateBase": "#343A40",
+        "text": "#DEE2E6",
+        "placeholderText": "#ADB5BD",
+        "button": "#343A40",
+        "buttonText": "#F8F9FA",
+        "brightText": "#FFFFFF",
+        "highlight": "#4C6EF5",
+        "highlightedText": "#FFFFFF",
+        "link": "#74C0FC",
+        "toolTipBase": "#495057",
+        "toolTipText": "#F8F9FA"
+    },
+    "accents": {
+        "primary": "#4C6EF5",
+        "success": "#40C057",
+        "warning": "#F59F00",
+        "danger": "#FA5252",
+        "info": "#15AABF"
+    },
+    "editor": {
+        "pageBackground": "#2B3035",
+        "pageBorder": "#495057",
+        "marginGuide": "#343A40"
+    }
+}

@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=StoryMaker
+GenericName=Novel Writing Studio
+GenericName[es]=Estudio de escritura de novelas
+Comment=Write a novel with its characters, locations, timeline, plots and notes in one place
+Comment[es]=Escribe una novela con sus personajes, lugares, cronología, tramas y notas en un solo lugar
+Exec=StoryMakerQt %f
+Icon=storymaker
+Terminal=false
+Categories=Office;WordProcessor;
+MimeType=application/x-storymaker-book;
+StartupWMClass=StoryMakerQt

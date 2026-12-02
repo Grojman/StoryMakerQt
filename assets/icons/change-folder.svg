@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="51.57547"
+   height="46.943161"
+   viewBox="0 0 13.646009 12.420378"
+   version="1.1"
+   id="svg1"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs1" />
+  <g
+     id="layer2"
+     transform="translate(-52.244275,-36.895409)">
+    <path
+       style="fill:#dbd216;fill-opacity:1;stroke:#8a830f;stroke-width:0.3;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:14.7;stroke-opacity:1;paint-order:markers fill stroke"
+       d="M 52.394274,47.823942 V 37.045411 h 4.107761 l 0.0353,1.175376 h 6.984518 c 0,0 0,9.603155 0,9.603155 0,0 -11.127577,0 -11.127577,0 z"
+       id="path1-2-4" />
+    <path
+       style="fill:#aea613;fill-opacity:1;stroke:#89810f;stroke-width:0.3;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:1;paint-order:markers fill stroke"
+       d="m 52.394274,47.823942 2.05346,-8.279316 h 11.292555 l -2.218436,8.279316 z"
+       id="path2-4" />
+    <path
+       style="fill:#dee2e6;fill-opacity:1;stroke:#c1c7ce;stroke-width:0.208737;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:14.7;stroke-dasharray:none;stroke-opacity:1;paint-order:markers fill stroke"
+       d="m 57.618596,49.211421 v -1.755725 h 5.291986 v -2.035822 h -1.666554 v 0.833098 L 58.298162,44.5519 61.244028,42.851186 v 0.833098 h 3.387043 l 0.01014,5.527137 z"
+       id="path22-8" />
+  </g>
+</svg>

@@ -1,0 +1,34 @@
+{
+    "name": "Sepia",
+    "isDark": false,
+    "titleFontFamily": "Libre Baskerville",
+    "bodyFontFamily": "Sono",
+    "palette": {
+        "window": "#F4ECD8",
+        "windowText": "#4B3A2C",
+        "base": "#FBF6EC",
+        "alternateBase": "#EAE0C8",
+        "text": "#4B3A2C",
+        "placeholderText": "#9C8967",
+        "button": "#EAE0C8",
+        "buttonText": "#4B3A2C",
+        "brightText": "#2E2115",
+        "highlight": "#B5834D",
+        "highlightedText": "#FFFFFF",
+        "link": "#8A5A2B",
+        "toolTipBase": "#DDCFA9",
+        "toolTipText": "#4B3A2C"
+    },
+    "accents": {
+        "primary": "#B5834D",
+        "success": "#6B8E23",
+        "warning": "#C77B23",
+        "danger": "#B33A3A",
+        "info": "#5C7A8A"
+    },
+    "editor": {
+        "pageBackground": "#FBF6EC",
+        "pageBorder": "#D8C9A3",
+        "marginGuide": "#EAE0C8"
+    }
+}

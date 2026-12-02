@@ -1,0 +1,44 @@
+<!--
+    Fonts and icons: static UI chrome that ships with the app, embedded
+    directly into the binary (unlike translations/ or themes/, which are
+    loose files on disk precisely because those are meant to be swappable,
+    extensible without a rebuild: see LanguageManager and ThemeManager).
+-->
+<RCC>
+    <qresource prefix="/fonts">
+        <file alias="Libre_Baskerville/LibreBaskerville-Regular.ttf">fonts/Libre_Baskerville/LibreBaskerville-Regular.ttf</file>
+        <file alias="Libre_Baskerville/LibreBaskerville-Bold.ttf">fonts/Libre_Baskerville/LibreBaskerville-Bold.ttf</file>
+        <file alias="Libre_Baskerville/LibreBaskerville-Italic.ttf">fonts/Libre_Baskerville/LibreBaskerville-Italic.ttf</file>
+        <file alias="Sono/Sono-Light.ttf">fonts/Sono/Sono-Light.ttf</file>
+        <file alias="Sono/Sono-Regular.ttf">fonts/Sono/Sono-Regular.ttf</file>
+        <file alias="Sono/Sono-Medium.ttf">fonts/Sono/Sono-Medium.ttf</file>
+        <file alias="Sono/Sono-SemiBold.ttf">fonts/Sono/Sono-SemiBold.ttf</file>
+        <file alias="Sono/Sono-Bold.ttf">fonts/Sono/Sono-Bold.ttf</file>
+    </qresource>
+    <qresource prefix="/icons">
+        <file alias="add.svg">icons/add.svg</file>
+        <file alias="app-icon.svg">icons/app-icon.svg</file>
+        <file alias="arrow-left.svg">icons/arrow-left.svg</file>
+        <file alias="arrow-right.svg">icons/arrow-right.svg</file>
+        <file alias="book-file.svg">icons/book-file.svg</file>
+        <file alias="change-folder.svg">icons/change-folder.svg</file>
+        <file alias="chapters.svg">icons/chapters.svg</file>
+        <file alias="characters.svg">icons/characters.svg</file>
+        <file alias="chronology.svg">icons/chronology.svg</file>
+        <file alias="export-epub.svg">icons/export-epub.svg</file>
+        <file alias="export-pdf.svg">icons/export-pdf.svg</file>
+        <file alias="folder-closed.svg">icons/folder-closed.svg</file>
+        <file alias="folder-opened.svg">icons/folder-opened.svg</file>
+        <file alias="go_back_folder.svg">icons/go_back_folder.svg</file>
+        <file alias="locations.svg">icons/locations.svg</file>
+        <file alias="locked-arrow-left.svg">icons/locked-arrow-left.svg</file>
+        <file alias="locked-arrow-right.svg">icons/locked-arrow-right.svg</file>
+        <file alias="new-file.svg">icons/new-file.svg</file>
+        <file alias="new-folder.svg">icons/new-folder.svg</file>
+        <file alias="notes.svg">icons/notes.svg</file>
+        <file alias="plots.svg">icons/plots.svg</file>
+        <file alias="settings.svg">icons/settings.svg</file>
+        <file alias="wordcounter.svg">icons/wordcounter.svg</file>
+        <file alias="workbench.svg">icons/workbench.svg</file>
+    </qresource>
+</RCC>

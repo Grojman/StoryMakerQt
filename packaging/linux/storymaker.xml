@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="application/x-storymaker-book">
+    <comment>StoryMaker book</comment>
+    <comment xml:lang="es">Libro de StoryMaker</comment>
+    <sub-class-of type="application/zip"/>
+    <glob pattern="*.bkf"/>
+    <icon name="storymaker"/>
+  </mime-type>
+</mime-info>

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="44.451202"
+   height="55.065765"
+   viewBox="0 0 11.761047 14.569483"
+   version="1.1"
+   id="svg1"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs1" />
+  <g
+     id="layer10"
+     transform="translate(-121.12567,-1.3302173)">
+    <path
+       style="fill:#495057;fill-opacity:1;stroke:#bf0d00;stroke-width:0.3;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:14.7;stroke-opacity:0;paint-order:markers fill stroke"
+       d="m 121.27567,13.938611 1.71509,1.586103 9.74596,-0.185693 -1.44904,-1.40041 z"
+       id="path21-8-1" />
+    <path
+       style="fill:#495057;fill-opacity:1;stroke:#bf0d00;stroke-width:0.3;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:14.7;stroke-opacity:0;paint-order:markers fill stroke"
+       d="m 131.28768,1.4802175 1.44904,1.107933 V 15.339021 l -1.44904,-1.40041 z"
+       id="path16-7-1" />
+    <path
+       style="fill:#ffffff;fill-opacity:0;stroke:#010100;stroke-width:0.3;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:14.7;stroke-dasharray:none;stroke-opacity:1;paint-order:markers fill stroke"
+       d="M 131.14393,14.681051 H 125.359"
+       id="path63" />
+    <path
+       style="fill:#ffffff;fill-opacity:0;stroke:#010100;stroke-width:0.3;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:14.7;stroke-dasharray:none;stroke-opacity:1;paint-order:markers fill stroke"
+       d="m 122.25999,14.681051 h 0.50851"
+       id="path62" />
+    <path
+       style="fill:#000000;fill-opacity:0;stroke:#000000;stroke-width:0.3;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:14.7;stroke-dasharray:none;paint-order:markers fill stroke"
+       d="M 122.99075,15.524714 132.0122,15.41363"
+       id="path22-5-9" />
+    <path
+       style="fill:#d70e00;fill-opacity:1;stroke:#bf0d00;stroke-width:0.3;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:14.7;stroke-dasharray:none;stroke-opacity:1;paint-order:markers fill stroke"
+       d="m 122.7685,13.938612 v 1.811107 l 1.29525,-1.068666 1.29525,1.068666 v -1.811108"
+       id="path24-9" />
+    <rect
+       style="fill:#212529;fill-opacity:0.980392;stroke:#000000;stroke-width:0.3;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:14.7;stroke-dasharray:none;paint-order:markers fill stroke"
+       id="rect22-1"
+       width="10.012007"
+       height="12.458394"
+       x="121.27567"
+       y="1.4802173"
+       ry="0.0031248461" />
+    <path
+       style="fill:#000000;fill-opacity:0;stroke:#000000;stroke-width:0.3;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:14.7;stroke-dasharray:none;paint-order:markers fill stroke"
+       d="M 132.02469,14.59106 V 1.8401892"
+       id="path23-2" />
+    <path
+       style="fill:#000000;fill-opacity:0;stroke:#000000;stroke-width:0.3;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:14.7;stroke-dasharray:none;paint-order:markers fill stroke"
+       d="M 132.73671,15.33902 V 2.5881492"
+       id="path23-8-2" />
+    <rect
+       style="fill:#dee2e6;fill-opacity:1;stroke:#c1c7ce;stroke-width:0.3;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:14.7;stroke-dasharray:none;stroke-opacity:1;paint-order:markers fill stroke"
+       id="rect24"
+       width="1.8666927"
+       height="1.7856755"
+       x="125.43155"
+       y="10.653031"
+       ry="0.0031248461" />
+    <path
+       id="rect24-0"
+       style="fill:#dee2e6;fill-opacity:1;stroke:#c1c7ce;stroke-width:0.3;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:14.7;stroke-dasharray:none;stroke-opacity:1;paint-order:markers fill stroke"
+       d="m 123.80767,3.0204875 c -0.002,0 -0.003,0.00153 -0.003,0.0031 v 1.6143717 c 0,0.00157 0.001,0.00258 0.003,0.00258 h 3.23908 v 1.1746053 h -1.55598 c -0.002,0 -0.003,0.00145 -0.003,0.0031 v 1.6924032 1.8991089 c 0,0.00349 0.003,0.0062 0.006,0.0062 h 1.74098 c 0.003,0 0.006,-0.00271 0.006,-0.0062 V 7.5137533 h 1.50843 0.005 c 0.002,0 0.003,-0.00145 0.003,-0.0031 V 5.8182495 4.6379598 3.0282389 3.0235881 c 0,-0.00157 -0.002,-0.0031 -0.003,-0.0031 h -0.005 -1.69498 z" />
+  </g>
+</svg>

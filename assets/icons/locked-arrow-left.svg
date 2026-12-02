@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="18.971405"
+   height="57.796539"
+   viewBox="0 0 5.0195175 15.292001"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.3.2 (091e20e, 2023-11-25, custom)"
+   sodipodi:docname="grid.svg"
+   inkscape:export-filename="icons.svg"
+   inkscape:export-xdpi="96"
+   inkscape:export-ydpi="96"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm"
+     showgrid="true"
+     inkscape:zoom="5.6568542"
+     inkscape:cx="505.05102"
+     inkscape:cy="107.92217"
+     inkscape:window-width="1920"
+     inkscape:window-height="991"
+     inkscape:window-x="-9"
+     inkscape:window-y="-9"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer10">
+    <inkscape:grid
+       id="grid1"
+       units="px"
+       originx="-56.196659"
+       originy="-34.130826"
+       spacingx="16.933333"
+       spacingy="16.933333"
+       empcolor="#0099e5"
+       empopacity="0.30196078"
+       color="#0099e5"
+       opacity="0.14901961"
+       empspacing="5"
+       dotted="false"
+       gridanglex="30"
+       gridanglez="30"
+       visible="true" />
+  </sodipodi:namedview>
+  <defs
+     id="defs1" />
+  <g
+     inkscape:groupmode="layer"
+     id="layer21"
+     inkscape:label="locked_arrow_left"
+     transform="translate(-56.19666,-34.130826)">
+    <path
+       style="fill:#000000;fill-opacity:0;stroke:#f8f9fa;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:3.6;stroke-dasharray:none;stroke-opacity:1"
+       d="m 60.716178,48.922827 -4.019526,-7.145999 c 0,0 4.019526,-7.146 4.019526,-7.146"
+       id="path43-1"
+       inkscape:export-filename="..\StoryMaker\client\resources\icons\arrow-left.svg"
+       inkscape:export-xdpi="96"
+       inkscape:export-ydpi="96" />
+    <path
+       id="rect4-1"
+       style="fill:#bfc7cd;fill-opacity:1;stroke:#adb5bd;stroke-width:0.3;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:14.7;stroke-opacity:1;paint-order:markers fill stroke"
+       d="m 59.039795,44.090047 a 1.4836834,1.4836851 0 0 0 -1.483631,1.483113 h -0.189652 c -0.0017,0 -0.0031,0.0014 -0.0031,0.0031 v 3.346567 c 0,0.0017 0.0014,0.0031 0.0031,0.0031 h 3.346566 c 0.0017,0 0.0031,-0.0014 0.0031,-0.0031 V 45.57626 c 0,-0.0017 -0.0014,-0.0031 -0.0031,-0.0031 h -0.189653 a 1.4836834,1.4836851 0 0 0 -1.48363,-1.483113 z m 0,0.30179 a 1.181426,1.1814274 0 0 1 1.181323,1.181323 h -2.362646 a 1.181426,1.1814274 0 0 1 1.181323,-1.181323 z" />
+  </g>
+</svg>

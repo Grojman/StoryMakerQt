@@ -1,0 +1,65 @@
+/* Colours and typefaces are the app's own (assets/themes, assets/fonts). */
+@font-face { font-family: "Libre Baskerville"; src: url(fonts/LibreBaskerville-Regular.ttf); font-display: swap; }
+@font-face { font-family: "Libre Baskerville"; src: url(fonts/LibreBaskerville-Bold.ttf); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Sono"; src: url(fonts/Sono-Regular.ttf); font-display: swap; }
+@font-face { font-family: "Sono"; src: url(fonts/Sono-SemiBold.ttf); font-weight: 600 700; font-display: swap; }
+
+:root {
+  color-scheme: light dark;
+  --bg: #f8f9fa; --band: #e9ecef; --text: #212529; --muted: #495057;
+  --line: #ced4da; --link: #1864ab; --ribbon: #bf0d00; --button: #212529; --on-button: #f8f9fa;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #212529; --band: #2b3035; --text: #f1f3f5; --muted: #adb5bd;
+    --line: #495057; --link: #74c0fc; --ribbon: #ff6b5e; --button: #f8f9fa; --on-button: #212529;
+  }
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 1.0625rem/1.65 Sono, system-ui, sans-serif; }
+h1, h2, h3, .brand { font-family: "Libre Baskerville", Georgia, serif; line-height: 1.25; text-wrap: balance; }
+h1 { font-size: clamp(2rem, 5.5vw, 3.5rem); margin: 0 0 1.25rem; }
+h2 { font-size: 1.75rem; margin: 0 0 1rem; }
+h3 { font-size: 1.25rem; margin: 0 0 1rem; }
+a { color: var(--link); }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+img { max-width: 100%; height: auto; }
+
+.wrap { width: min(1080px, 100% - 2.5rem); margin-inline: auto; }
+.small { font-size: .9rem; color: var(--muted); }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem 2rem; padding-block: 1.25rem; }
+.top nav { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
+.top nav a { color: inherit; padding-block: .25rem; }
+.brand { display: flex; align-items: center; gap: .6rem; font-weight: 700; color: inherit; text-decoration: none; }
+
+.hero { padding-block: clamp(2rem, 7vw, 5rem) 4rem; }
+.lead { font-size: 1.2rem; max-width: 40em; margin: 0 0 2rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 1rem; margin: 0 0 1rem; }
+.button { display: inline-block; padding: .75rem 1.4rem; border: 2px solid var(--button); border-radius: 4px;
+  background: var(--button); color: var(--on-button); font-weight: 600; text-decoration: none; }
+.button:hover { border-color: var(--ribbon); }
+.button.secondary { background: transparent; color: var(--text); }
+.shot { display: block; border: 1px solid var(--line); border-radius: 6px; }
+.hero .shot { margin-top: 2.5rem; width: 100%; }
+
+.feature { display: grid; grid-template-columns: 2fr 3fr; gap: 3rem; align-items: center; margin-bottom: 4rem; }
+.feature.flip { grid-template-columns: 3fr 2fr; }
+.feature.flip > div { order: 1; }
+.list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 2rem 3rem; margin: 0 0 5rem; }
+.list dt { font-weight: 600; }
+.list dd { margin: .25rem 0 0; color: var(--muted); }
+
+.band { background: var(--band); padding-block: 4rem 3rem; border-top: 4px solid var(--ribbon); }
+.downloads { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 2.5rem 4rem; margin-block: 2rem; }
+.downloads article { min-width: 0; }
+pre { overflow-x: auto; padding: 1rem; background: var(--bg); border: 1px solid var(--line); border-radius: 4px; font-size: .9rem; }
+code { font-family: ui-monospace, Consolas, monospace; }
+footer { padding-block: 2rem; }
+
+@media (max-width: 760px) {
+  .feature, .feature.flip { grid-template-columns: 1fr; gap: 1.5rem; }
+  .feature.flip > div { order: 0; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

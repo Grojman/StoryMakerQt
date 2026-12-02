@@ -23,14 +23,15 @@ find "$dist" \( -name '*.exe' -o -name '*.dll' \) -print0 | xargs -0 -n1 ldd \
 while read -r library; do cp -n "$library" "$dist/"; done < dist/libraries.txt
 
 # License texts of the packages all the shipped libraries came from (whether
-# copied above or by windeployqt), and their exact
-# versions (what the LGPL needs to identify the matching source).
+# copied above or by windeployqt), and their exact versions (what the LGPL
+# needs to identify the matching source).
 mkdir -p "$dist/licenses"
 for library in "$dist"/*.dll; do pacman -Qqo "/ucrt64/bin/${library##*/}"; done | sort -u > dist/packages.txt
-for required in quazip-qt6 hunspell qt6-base; do grep -q -- "-$required\$" dist/packages.txt; done
+for required in quazip hunspell qt6-base; do grep -q -- "-$required\$" dist/packages.txt; done
 while read -r package; do
-    directory=/ucrt64/share/licenses/${package#mingw-w64-ucrt-x86_64-}
-    if [ -d "$directory" ]; then cp -r "$directory" "$dist/licenses/"; fi
+    pacman -Qlq "$package" | { grep '^/ucrt64/share/licenses/.*[^/]$' || true; } | while read -r file; do
+        install -D -m 644 "$file" "$dist/licenses/${file#/ucrt64/share/licenses/}"
+    done
     pacman -Q "$package"
 done < dist/packages.txt > "$dist/licenses/PACKAGE_VERSIONS.txt"
 

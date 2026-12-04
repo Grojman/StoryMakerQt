@@ -89,16 +89,17 @@ int main(int argc, char *argv[])
     if (!recovered && args.size() > 1) {
         const QString requestedPath = args.at(1);
         bool opened = false;
+        bool reported = false;
 
         if (QFile::exists(requestedPath)) {
             if (const auto session = bookFileService.openBook(requestedPath)) {
-                opened = window.enterBookWorkspace(*session);
+                opened = window.enterBookWorkspace(*session, &reported);
                 if (!opened)
-                    bookFileService.closeBook(session->sessionId); // book.json unreadable -- don't leave it locked
+                    bookFileService.closeBook(session->sessionId); // not loaded -- don't leave it locked
             }
         }
 
-        if (!opened) {
+        if (!opened && !reported) {
             QMessageBox::warning(&window, QObject::tr("Cannot Open Book"),
                 QObject::tr("\"%1\" could not be opened. It may be missing, corrupted, or already "
                             "open elsewhere. Starting on the welcome page instead.").arg(requestedPath));

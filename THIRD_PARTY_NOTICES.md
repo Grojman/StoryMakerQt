@@ -33,7 +33,7 @@ packages come from:
   <https://repo.msys2.org/mingw/sources/>). The exact versions shipped are in
   `licenses/PACKAGE_VERSIONS.txt` inside the package, with each one's license.
 
-## Spelling dictionaries
+## Spelling and hyphenation dictionaries
 
 Not part of this repository, but added to the published packages by
 `packaging/fetch-dictionaries.sh`, unmodified, from
@@ -45,5 +45,7 @@ full license texts are in `dictionaries/licenses/` inside each package.
 | English (`en_US`) | SCOWL | BSD-style / public domain mix, see `README_en_US.txt` |
 | Spanish (`es_ES`) | RLA-ES | GNU GPL v3 / LGPL v3 / MPL 1.1 tri-license |
 | Arabic (`ar`) | Ayaspell | GNU GPL / LGPL / MPL, see `COPYING.txt` |
+| English hyphenation (`hyph_en_US`) | TeX hyphenation patterns (Liang) | BSD-style / TeX license, see `README_hyph_en_US.txt` |
+| Spanish hyphenation (`hyph_es`) | Spanish TeX patterns (MIT), converted by RLA-ES | GNU GPL v3 / LGPL v3 / MPL 1.1 tri-license, see `README_hyph_es.txt` |
 
 Any dictionary added to a package must be listed here.

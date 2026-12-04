@@ -1,5 +1,7 @@
 #include "Book.h"
 
+#include "BookFormatVersion.h"
+
 #include <QJsonArray>
 
 Book::Book(QString title, QString author)
@@ -16,6 +18,7 @@ QJsonObject Book::toJson() const
     json["author"] = m_author;
     json["createdAt"] = m_createdAt.toString(Qt::ISODate);
     json["appVersion"] = m_appVersion;
+    json[QLatin1String(BookFormatVersion::kBookJsonKey)] = BookFormatVersion::kCurrent;
     json["cover"] = m_cover.toJson();
     json["about"] = m_about;
     json["mainPlotSummary"] = m_mainPlotSummary;

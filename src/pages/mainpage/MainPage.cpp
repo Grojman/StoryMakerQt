@@ -297,7 +297,7 @@ void MainPage::onImportLegacyClicked()
     }
 
     const LegacyProjectImporter::Result result =
-        LegacyProjectImporter{}.import(sourcePath, destinationPath, m_bookFileService);
+        LegacyProjectImporter{}.import(sourcePath, destinationPath);
 
     if (!result.success) {
         QMessageBox::warning(this, tr("Cannot Import Book"), result.errorMessage);

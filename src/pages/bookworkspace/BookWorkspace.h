@@ -58,7 +58,17 @@ public:
     // through here, so a failed save is never silent. A failing autosave
     // only interrupts once: it would otherwise raise the same dialog every
     // few seconds while the writer is trying to deal with the problem.
+    //
+    // While the book file on disk is still in an older format than the one
+    // a save writes (see BookFormatMigrator), a manual save first asks
+    // (confirmFormatChangeBeforeSave()) and an autosave does nothing: the
+    // file only changes format when the writer saves it themselves.
     bool save(bool isAutosave = false);
+
+    // If the book file on disk is in an older format than a save would
+    // write, tells the writer and asks whether to go ahead. True if there is
+    // nothing to ask, or they agreed.
+    bool confirmFormatChangeBeforeSave();
 
 signals:
     // Relayed from SettingsPage::restartRequested() -- MainWindow is what
@@ -93,6 +103,11 @@ private:
 
     QTimer *m_autosaveTimer = nullptr;
     bool m_autosaveFailureReported = false;
+
+    // Format version of the book file on disk, read once and then kept up
+    // to date by save(); see fileNeedsFormatChange().
+    int m_fileFormatVersion = -2;
+    bool fileNeedsFormatChange();
 
     BookContentPage *m_bookContentPage = nullptr;
     CharactersPage *m_charactersPage = nullptr;

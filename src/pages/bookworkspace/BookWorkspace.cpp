@@ -16,7 +16,9 @@
 #include "../wordcounter/WordCounterPage.h"
 #include "../workbench/WorkbenchPage.h"
 #include "../../services/appsettings/AppSettings.h"
+#include "../../services/bookformat/BookFormatMigrator.h"
 #include "../../services/booksession/BookSession.h"
+#include "../../widgets/BookFormatPrompts.h"
 
 #include <QApplication>
 #include <QDir>
@@ -119,9 +121,31 @@ BookWorkspace::~BookWorkspace()
     qApp->removeEventFilter(this);
 }
 
+bool BookWorkspace::fileNeedsFormatChange()
+{
+    if (m_fileFormatVersion == -2)
+        m_fileFormatVersion = BookFormat::detectArchiveVersion(m_session->fileSession().sourcePath);
+    // Unknown (e.g. the file was deleted meanwhile): nothing to warn about.
+    return m_fileFormatVersion >= 0 && m_fileFormatVersion < BookFormatVersion::kCurrent;
+}
+
+bool BookWorkspace::confirmFormatChangeBeforeSave()
+{
+    if (!fileNeedsFormatChange())
+        return true;
+    return BookFormatPrompts::confirmConversionOnSave(this, m_session->fileSession().sourcePath, m_fileFormatVersion,
+                                                      m_session->backupDirectory());
+}
+
 bool BookWorkspace::save(bool isAutosave)
 {
+    if (fileNeedsFormatChange()) {
+        if (isAutosave || !confirmFormatChangeBeforeSave())
+            return false;
+    }
+
     if (m_session->save()) {
+        m_fileFormatVersion = BookFormatVersion::kCurrent;
         m_autosaveFailureReported = false;
         return true;
     }

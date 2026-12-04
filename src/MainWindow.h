@@ -24,10 +24,16 @@ public:
 
     // Loads `session` via BookSession::load() and switches the window to
     // the resulting BookWorkspace, replacing any workspace already open.
-    // Used both by MainPage::bookOpened and by main.cpp's CLI-argument
-    // startup path. Returns false (leaving whatever was showing alone) if
-    // the session's book.json couldn't be loaded.
-    bool enterBookWorkspace(const BookFileService::Session &session);
+    // Used by MainPage::bookOpened, main.cpp's CLI-argument startup path
+    // and crash recovery.
+    //
+    // A book in an older format is converted first (BookFormatMigrator),
+    // after the writer agrees to it; one in a newer format than this build
+    // reads is refused. Returns false (leaving whatever was showing alone)
+    // if the book was not opened. `alreadyReported` is then set if the
+    // writer has already been told why (or chose not to convert), so the
+    // caller should not show its own message.
+    bool enterBookWorkspace(const BookFileService::Session &session, bool *alreadyReported = nullptr);
 
     // Closes the current book (via close() -> closeEvent()'s usual
     // save/discard/cancel prompt if it has unsaved changes) and, if that
@@ -63,6 +69,14 @@ private:
     void closeCurrentBook();
 
     void updateWindowTitle();
+
+    // The format check and conversion of enterBookWorkspace(). True if the
+    // session's content is now in the current format (or in no format
+    // known at all, which BookSession::load() then rejects); `converted`
+    // is set if a conversion ran, `notes` gets what it could not carry
+    // over exactly.
+    bool prepareBookFormat(const BookFileService::Session &session, bool *alreadyReported, bool *converted,
+                           QStringList *notes);
 
     BookFileService &m_bookFileService;
     AppSettings &m_appSettings;

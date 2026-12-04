@@ -96,6 +96,10 @@ qt_add_executable(StoryMakerQt
     src/pages/export/ExportPage.cpp
     src/pages/export/PdfExportPage.h
     src/pages/export/PdfExportPage.cpp
+    src/pages/export/PdfPreviewDialog.h
+    src/pages/export/PdfPreviewDialog.cpp
+    src/pages/export/PreflightDialog.h
+    src/pages/export/PreflightDialog.cpp
 
     src/widgets/RichTextShortcuts.h
     src/widgets/RichTextShortcuts.cpp
@@ -171,6 +175,13 @@ qt_add_executable(StoryMakerQt
 
     src/services/legacyimport/LegacyProjectImporter.h
     src/services/legacyimport/LegacyProjectImporter.cpp
+    src/models/BookFormatVersion.h
+    src/services/bookformat/BookFormatMigrator.h
+    src/services/bookformat/BookFormatMigrator.cpp
+    src/services/bookformat/migrations/LegacyToJsonMigration.h
+    src/services/bookformat/migrations/LegacyToJsonMigration.cpp
+    src/widgets/BookFormatPrompts.h
+    src/widgets/BookFormatPrompts.cpp
 
     src/services/logger/Logger.h
     src/services/logger/Logger.cpp
@@ -192,6 +203,17 @@ qt_add_executable(StoryMakerQt
 
     src/services/pdfexporter/PdfExporter.h
     src/services/pdfexporter/PdfExporter.cpp
+    src/services/pdfexporter/PdfLayout.h
+    src/services/pdfexporter/PdfLayout.cpp
+    src/services/pdfexporter/PdfPageBoxes.h
+    src/services/pdfexporter/PdfPageBoxes.cpp
+    src/services/pdfexporter/PdfCoverExporter.h
+    src/services/pdfexporter/PdfCoverExporter.cpp
+    src/services/pdfexporter/PrintPreflight.h
+    src/services/pdfexporter/PrintPreflight.cpp
+
+    src/services/hyphenator/Hyphenator.h
+    src/services/hyphenator/Hyphenator.cpp
 
     src/services/thememanager/Theme.h
     src/services/thememanager/Theme.cpp
@@ -344,10 +366,20 @@ if(STORYMAKER_BUILD_TESTS)
             ${CMAKE_SOURCE_DIR}/src/pages/wordcounter/WordCountStats.cpp
             ${CMAKE_SOURCE_DIR}/src/services/apppaths/AppPaths.cpp
             ${CMAKE_SOURCE_DIR}/src/services/bookfileservice/BookFileService.cpp
+            ${CMAKE_SOURCE_DIR}/src/services/bookformat/BookFormatMigrator.cpp
+            ${CMAKE_SOURCE_DIR}/src/services/bookformat/migrations/LegacyToJsonMigration.cpp
             ${CMAKE_SOURCE_DIR}/src/services/booksession/BookSession.cpp
+            ${CMAKE_SOURCE_DIR}/src/services/legacyimport/LegacyProjectImporter.cpp
+            ${CMAKE_SOURCE_DIR}/src/pages/workbench/WorkbenchStorage.cpp
             ${CMAKE_SOURCE_DIR}/src/services/booksettings/BookSettings.cpp
             ${CMAKE_SOURCE_DIR}/src/services/docxexporter/DocxExporter.cpp
             ${CMAKE_SOURCE_DIR}/src/services/fileservice/FileService.cpp
+            ${CMAKE_SOURCE_DIR}/src/services/hyphenator/Hyphenator.cpp
+            ${CMAKE_SOURCE_DIR}/src/services/pdfexporter/PdfCoverExporter.cpp
+            ${CMAKE_SOURCE_DIR}/src/services/pdfexporter/PdfExporter.cpp
+            ${CMAKE_SOURCE_DIR}/src/services/pdfexporter/PdfLayout.cpp
+            ${CMAKE_SOURCE_DIR}/src/services/pdfexporter/PdfPageBoxes.cpp
+            ${CMAKE_SOURCE_DIR}/src/services/pdfexporter/PrintPreflight.cpp
             ${CMAKE_SOURCE_DIR}/src/services/logger/Logger.cpp
             ${CMAKE_SOURCE_DIR}/src/services/manuscriptimport/ManuscriptImporter.cpp
             ${CMAKE_SOURCE_DIR}/src/services/spellchecker/SpellChecker.h

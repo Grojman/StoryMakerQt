@@ -22,7 +22,7 @@ menu names are just shown translated.
 10. [Word Counter](#word-counter)
 11. [Settings](#settings)
 12. [Exporting your book](#exporting-your-book)
-13. [Importing a book from the old StoryMaker](#importing-a-book-from-the-old-storymaker)
+13. [Books from older versions of StoryMaker](#books-from-older-versions-of-storymaker)
 14. [Keyboard shortcuts, cheat sheet](#keyboard-shortcuts-cheat-sheet)
 15. [Troubleshooting & frequently asked questions](#troubleshooting--frequently-asked-questions)
 
@@ -457,31 +457,104 @@ starting on a new page. There is nothing to configure.
 
 ### Export PDF
 
-Very similar to EPUB, but tailored to a fixed page size: choose a page format (A4, Letter, Legal,
-and a few others) and orientation, margins measured in points rather than percentages (since a PDF
-page has an exact physical size), whether to show the creation date on the cover, and how page
-numbers should appear at the bottom of each page (plain numbers, "Page N of Total," a dashed
-style, or none at all). After generating, StoryMaker will try to open the finished PDF in your
-default PDF viewer automatically.
+Tailored to a fixed page size, and to the requirements of print-on-demand shops: everything is set
+on the page, and remembered with the book.
 
-## Importing a book from the old StoryMaker
+- **Title Page and Front Matter.** With **Print book layout** off, the PDF opens with a cover page
+  (your cover image, or the title and author), the way it always has. Turn it on for a printed
+  book: the PDF then starts with a half-title (page 1), a blank page, the title page and a
+  copyright page with the notice, edition, ISBN, legal deposit and publisher you fill in. The cover
+  goes in its own file instead (see **Print Cover** below). A dedication or epigraph is printed
+  without a heading, centred low on the page, and each part opens on its own right-hand page.
+- **Page Setup.** A4, A5, Letter and the other standard sizes, or **Custom size** in millimetres
+  (e.g. 135 × 215 mm). Margins are in millimetres too. With **Mirror margins on facing pages**,
+  "left" and "right" become **Inside** (the spine side, usually the wider one) and **Outside**.
+  **Bleed** adds that much paper on every side of every page (printers usually ask for 3 mm) and
+  marks the finished size in the PDF (TrimBox and BleedBox).
+- **Page Numbers and Chapters.** Page numbers at the bottom centre, bottom outside corner or top
+  outside corner; optionally none on a chapter's first page. **Running heads** put the book title
+  on left-hand pages and the chapter title on right-hand pages (or author and title).
+  **Start chapters on a right-hand page** inserts a blank page where needed. **Space above chapter
+  titles** lowers each chapter's first page. **Add blank pages at the end** pads the page count to a
+  multiple of 2, 4, 8, 16 or 32, which some printers require.
+- **Typography.** **Hyphenate** breaks long words at line ends using a bundled hyphenation
+  dictionary (English and Spanish; on Linux, any installed in /usr/share/hyphen too). **Avoid
+  widows and orphans** never leaves a paragraph's single first or last line alone at the foot or top
+  of a page, and never leaves a heading or scene break at the bottom. **Scene breaks** replaces
+  lines like `* * *` or `#` with the mark you choose (or a blank line). **No indent after headings
+  and scene breaks** follows the book-typesetting convention. **Chapter opening** gives the first
+  paragraph of a chapter a drop cap (two to six lines tall) or a first line in small caps.
+- **Title Page, Chapter Headings, Body Text.** Font, size, colour, alignment, bold and italic.
+- **Printing.** **PDF/X-4** writes the print-industry PDF standard many printers ask for (fonts
+  embedded, colour profile included). **Black-and-white interior** converts the pages to greyscale.
+  **Printer's minimum page count** and **Minimum image resolution** are used by the check below.
+- **Print Cover.** Builds the whole wraparound cover as a separate PDF — back cover, spine and
+  front cover on one sheet, with bleed. Choose a front image (your book's cover image is used if you
+  don't) and an optional back image, or plain background and text colours. The back cover can show
+  your book's description, with a white box kept free for the barcode. The spine width comes from
+  the page count and the **paper thickness per sheet** your printer gives (e.g. 0.1 mm), or you can
+  type the width your printer quotes. Title and author are printed on the spine only once it is at
+  least **Narrowest spine with text** wide (printers usually say 6 mm). Click **Generate Cover
+  PDF...** to save it.
 
-If you have books saved with the earlier version of StoryMaker (the Windows-only version), you can
-bring them into this app without retyping anything.
+Three buttons sit at the bottom:
+
+- **Check for Printing...** lists likely problems before you send anything to a printer: too few
+  pages, a font that isn't installed, coloured text in a black-and-white book, low-resolution
+  images, margins too narrow or the inside margin narrower than the outside, a spine too thin for
+  text, a description too long for the back cover, missing bleed and more. Generating either PDF
+  runs the same check first and asks before going ahead if it finds a problem.
+- **Preview...** shows the pages as facing spreads, exactly as they will print (page 1 alone on the
+  right, as in a book), with the trim edge and text area on request, plus the full cover sheet with
+  its folds, safe area and barcode box.
+- **Generate PDF...** saves the interior. After generating, StoryMaker will try to open the
+  finished PDF in your default PDF viewer automatically.
+
+Generate a PDF with your printer's exact page size, bleed and page count, then use the page count
+it ends up with when you order — the spine width depends on it.
+
+## Books from older versions of StoryMaker
+
+Every book file records which **book format** it was saved in. When StoryMaker changes how it
+stores books, it can still open books saved in any earlier format, including books from the old
+StoryMaker for Windows.
+
+**Opening a book in an older format.** StoryMaker tells you the book needs converting and asks
+before doing it. If you agree, it opens a converted copy; the file itself is not changed until you
+save. A copy of the file as it was is always kept in the book's backups folder (right-click the book
+on the welcome screen → **Show Backups**). If some things could not be carried over exactly, a
+message lists them.
+
+**Saving it.** The first time you save, StoryMaker reminds you that the file will be rewritten in the
+new format, and that older versions of StoryMaker won't be able to open it after that. Click **Save
+in New Format** to go ahead, or **Cancel** to keep the file as it is for now. Until you have saved it
+this way, autosave leaves this book alone. After that first save, saving works as usual.
+
+**A book from a newer StoryMaker.** If a book was saved by a newer version than the one you're
+running, StoryMaker won't open it, so nothing in it can be lost. Install the latest version from
+the website (the message has a button that takes you there).
+
+### Books from the old StoryMaker for Windows
+
+You can simply open them like any other book, as described above. If you'd rather keep the
+original file usable in the old app, import a converted copy instead:
 
 1. From the **welcome screen**, make sure you have a folder open (this is where the imported book
    will be created).
 2. Click **Import a book from the old StoryMaker** (next to the New Book button).
 3. Choose the old `.bkf` file you want to import.
-4. StoryMaker converts it and creates a new book file in your current folder, named after the
-   original file.
-5. You'll see a summary message when it's done. If anything couldn't be brought over exactly, it's
-   listed there as a note rather than silently missing — for example:
-   - **Note positions** may only be approximately right, since the old app didn't record them in a
-     way that translates precisely to this app's layout — you can just drag them into place again
-     if needed.
-   - A **cover image** may be skipped if the file it originally pointed to isn't available on this
-     computer.
+4. StoryMaker creates a converted copy in your current folder, named after the original file. The
+   original is not touched.
+5. You'll see a summary message when it's done.
+
+Either way, anything that couldn't be brought over exactly is listed as a note rather than silently
+missing — for example:
+
+- **Note positions** may only be approximately right, since the old app didn't record them in a way
+  that translates precisely to this app's layout — you can just drag them into place again if
+  needed.
+- A **cover image** may be skipped if the file it originally pointed to isn't available on this
+  computer.
 
 A few things from the old app simply don't have anything to import, because the old app never
 actually saved them in the first place: your writing-history graph starts fresh, and custom field

@@ -289,6 +289,152 @@
     </message>
 </context>
 <context>
+    <name>BookFormatMigrator</name>
+    <message>
+        <location filename="../src/services/bookformat/BookFormatMigrator.cpp" line="167"/>
+        <source>This is not a StoryMaker book, or it is damaged.</source>
+        <translation>هذا ليس كتابًا من StoryMaker، أو أنه تالف.</translation>
+    </message>
+    <message>
+        <location filename="../src/services/bookformat/BookFormatMigrator.cpp" line="171"/>
+        <source>This book was saved by a newer version of StoryMaker (book format %1); this version only reads up to format %2.</source>
+        <translation>حُفظ هذا الكتاب بإصدار أحدث من StoryMaker (صيغة الكتاب %1)؛ وهذا الإصدار لا يقرأ إلا حتى الصيغة %2.</translation>
+    </message>
+    <message>
+        <location filename="../src/services/bookformat/BookFormatMigrator.cpp" line="182"/>
+        <source>This version of StoryMaker cannot convert books in format %1.</source>
+        <translation>لا يستطيع هذا الإصدار من StoryMaker تحويل الكتب ذات الصيغة %1.</translation>
+    </message>
+    <message>
+        <location filename="../src/services/bookformat/BookFormatMigrator.cpp" line="200"/>
+        <source>Could not make a working copy of the book to convert. Check that the disk is not full.</source>
+        <translation>تعذّر إنشاء نسخة عمل من الكتاب لتحويلها. تأكد من أن القرص غير ممتلئ.</translation>
+    </message>
+    <message>
+        <location filename="../src/services/bookformat/BookFormatMigrator.cpp" line="207"/>
+        <source>The book could not be converted from format %1.</source>
+        <translation>تعذّر تحويل الكتاب من الصيغة %1.</translation>
+    </message>
+    <message>
+        <location filename="../src/services/bookformat/BookFormatMigrator.cpp" line="210"/>
+        <source>The converted book could not be written. Check that the disk is not full.</source>
+        <translation>تعذّرت كتابة الكتاب المحوَّل. تأكد من أن القرص غير ممتلئ.</translation>
+    </message>
+    <message>
+        <location filename="../src/services/bookformat/BookFormatMigrator.cpp" line="215"/>
+        <location filename="../src/services/bookformat/BookFormatMigrator.cpp" line="218"/>
+        <source>The converted book could not replace the original working copy.</source>
+        <translation>تعذّر أن يحلّ الكتاب المحوَّل محلّ نسخة العمل الأصلية.</translation>
+    </message>
+</context>
+<context>
+    <name>BookFormatPrompts</name>
+    <message>
+        <location filename="../src/widgets/BookFormatPrompts.cpp" line="30"/>
+        <source>the old StoryMaker for Windows format</source>
+        <translation>صيغة StoryMaker القديم لنظام Windows</translation>
+    </message>
+    <message>
+        <location filename="../src/widgets/BookFormatPrompts.cpp" line="31"/>
+        <source>book format %1</source>
+        <translation>صيغة الكتاب %1</translation>
+    </message>
+    <message>
+        <location filename="../src/widgets/BookFormatPrompts.cpp" line="37"/>
+        <source>the old StoryMaker for Windows</source>
+        <translation>StoryMaker القديم لنظام Windows</translation>
+    </message>
+    <message>
+        <location filename="../src/widgets/BookFormatPrompts.cpp" line="38"/>
+        <source>versions of StoryMaker that only know %1</source>
+        <translation>إصدارات StoryMaker التي لا تعرف إلا %1</translation>
+    </message>
+    <message>
+        <location filename="../src/widgets/BookFormatPrompts.cpp" line="46"/>
+        <location filename="../src/widgets/BookFormatPrompts.cpp" line="70"/>
+        <source>Convert Book</source>
+        <translation>تحويل الكتاب</translation>
+    </message>
+    <message>
+        <location filename="../src/widgets/BookFormatPrompts.cpp" line="47"/>
+        <source>&quot;%1&quot; is stored in %2. To open it, StoryMaker will convert it to the current %3.</source>
+        <translation>«%1» محفوظ بـ%2. ولفتحه سيحوّله StoryMaker إلى %3 الحالية.</translation>
+    </message>
+    <message>
+        <location filename="../src/widgets/BookFormatPrompts.cpp" line="51"/>
+        <source>The file itself is not changed until you save. Saving writes it in the new format, and after that it can no longer be opened by %1. Autosave stays paused for this book until you save it yourself.
+
+A copy of the file as it is now has been kept in its backups folder:
+%2</source>
+        <translation>لا يتغيّر الملف نفسه حتى تحفظه. يكتبه الحفظ بالصيغة الجديدة، وبعد ذلك لا يعود من الممكن فتحه بـ%1. يبقى الحفظ التلقائي متوقفًا لهذا الكتاب حتى تحفظه بنفسك.
+
+احتُفظ بنسخة من الملف كما هو الآن في مجلد النسخ الاحتياطية الخاص به:
+%2</translation>
+    </message>
+    <message>
+        <location filename="../src/widgets/BookFormatPrompts.cpp" line="57"/>
+        <source>Convert and Open</source>
+        <translation>تحويل وفتح</translation>
+    </message>
+    <message>
+        <location filename="../src/widgets/BookFormatPrompts.cpp" line="71"/>
+        <source>&quot;%1&quot; was converted. Some things could not be carried over exactly:</source>
+        <translation>حُوِّل «%1». تعذّر نقل بعض الأمور بدقة:</translation>
+    </message>
+    <message>
+        <location filename="../src/widgets/BookFormatPrompts.cpp" line="82"/>
+        <location filename="../src/widgets/BookFormatPrompts.cpp" line="90"/>
+        <source>Save in New Format</source>
+        <translation>الحفظ بالصيغة الجديدة</translation>
+    </message>
+    <message>
+        <location filename="../src/widgets/BookFormatPrompts.cpp" line="83"/>
+        <source>Saving will rewrite &quot;%1&quot;, currently in %2, in the current %3.</source>
+        <translation>سيعيد الحفظ كتابة «%1»، المحفوظ حاليًا بـ%2، بـ%3 الحالية.</translation>
+    </message>
+    <message>
+        <location filename="../src/widgets/BookFormatPrompts.cpp" line="87"/>
+        <source>After this, it can no longer be opened by %1. The file as it was before is kept in its backups folder:
+%2</source>
+        <translation>بعد ذلك لا يعود من الممكن فتحه بـ%1. يُحتفظ بالملف كما كان في مجلد النسخ الاحتياطية الخاص به:
+%2</translation>
+    </message>
+    <message>
+        <location filename="../src/widgets/BookFormatPrompts.cpp" line="101"/>
+        <source>Book Made With a Newer StoryMaker</source>
+        <translation>كتاب أُنشئ بإصدار أحدث من StoryMaker</translation>
+    </message>
+    <message>
+        <location filename="../src/widgets/BookFormatPrompts.cpp" line="102"/>
+        <source>&quot;%1&quot; was saved by a newer version of StoryMaker, in %2.</source>
+        <translation>حُفظ «%1» بإصدار أحدث من StoryMaker، بـ%2.</translation>
+    </message>
+    <message>
+        <location filename="../src/widgets/BookFormatPrompts.cpp" line="104"/>
+        <source>This version (%1) can only open books up to %2, so the book was not opened and has not been changed. Install the latest StoryMaker to open it.</source>
+        <translation>لا يستطيع هذا الإصدار (%1) فتح الكتب إلا حتى %2، لذا لم يُفتح الكتاب ولم يتغيّر. ثبّت أحدث إصدار من StoryMaker لفتحه.</translation>
+    </message>
+    <message>
+        <location filename="../src/widgets/BookFormatPrompts.cpp" line="107"/>
+        <source>Get the Latest Version</source>
+        <translation>الحصول على أحدث إصدار</translation>
+    </message>
+    <message>
+        <location filename="../src/widgets/BookFormatPrompts.cpp" line="116"/>
+        <source>Cannot Convert Book</source>
+        <translation>تعذّر تحويل الكتاب</translation>
+    </message>
+    <message>
+        <location filename="../src/widgets/BookFormatPrompts.cpp" line="117"/>
+        <source>&quot;%1&quot; could not be converted, so it was not opened. The file has not been changed.
+
+%2</source>
+        <translation>تعذّر تحويل «%1»، لذا لم يُفتح. لم يتغيّر الملف.
+
+%2</translation>
+    </message>
+</context>
+<context>
     <name>BookInfoPanel</name>
     <message>
         <location filename="../src/pages/settings/BookInfoPanel.cpp" line="27"/>
@@ -369,41 +515,85 @@
 <context>
     <name>BookSettings</name>
     <message>
-        <location filename="../src/services/booksettings/BookSettings.cpp" line="74"/>
+        <location filename="../src/services/booksettings/BookSettings.cpp" line="112"/>
+        <location filename="../src/services/booksettings/BookSettings.cpp" line="167"/>
+        <location filename="../src/services/booksettings/BookSettings.cpp" line="171"/>
         <source>None</source>
         <translation>بلا</translation>
     </message>
     <message>
-        <location filename="../src/services/booksettings/BookSettings.cpp" line="75"/>
+        <location filename="../src/services/booksettings/BookSettings.cpp" line="113"/>
         <source>Number only (1)</source>
         <translation>رقم فقط (1)</translation>
     </message>
     <message>
-        <location filename="../src/services/booksettings/BookSettings.cpp" line="76"/>
+        <location filename="../src/services/booksettings/BookSettings.cpp" line="114"/>
         <source>Page X of Y</source>
         <translation>صفحة X من Y</translation>
     </message>
     <message>
-        <location filename="../src/services/booksettings/BookSettings.cpp" line="77"/>
-        <location filename="../src/services/booksettings/BookSettings.cpp" line="79"/>
+        <location filename="../src/services/booksettings/BookSettings.cpp" line="115"/>
+        <location filename="../src/services/booksettings/BookSettings.cpp" line="117"/>
         <source>Dashed (— 1 —)</source>
         <translation>بشرطات (— 1 —)</translation>
+    </message>
+    <message>
+        <location filename="../src/services/booksettings/BookSettings.cpp" line="140"/>
+        <location filename="../src/services/booksettings/BookSettings.cpp" line="144"/>
+        <source>Bottom, centered</source>
+        <translation>أسفل، في الوسط</translation>
+    </message>
+    <message>
+        <location filename="../src/services/booksettings/BookSettings.cpp" line="141"/>
+        <source>Bottom, outside corner</source>
+        <translation>أسفل، في الزاوية الخارجية</translation>
+    </message>
+    <message>
+        <location filename="../src/services/booksettings/BookSettings.cpp" line="142"/>
+        <source>Top, outside corner</source>
+        <translation>أعلى، في الزاوية الخارجية</translation>
+    </message>
+    <message>
+        <location filename="../src/services/booksettings/BookSettings.cpp" line="168"/>
+        <source>Book title / chapter title</source>
+        <translation>عنوان الكتاب / عنوان الفصل</translation>
+    </message>
+    <message>
+        <location filename="../src/services/booksettings/BookSettings.cpp" line="169"/>
+        <source>Author / book title</source>
+        <translation>المؤلف / عنوان الكتاب</translation>
+    </message>
+    <message>
+        <location filename="../src/services/booksettings/BookSettings.cpp" line="194"/>
+        <location filename="../src/services/booksettings/BookSettings.cpp" line="198"/>
+        <source>Plain</source>
+        <translation>عادي</translation>
+    </message>
+    <message>
+        <location filename="../src/services/booksettings/BookSettings.cpp" line="195"/>
+        <source>Drop cap</source>
+        <translation>حرف استهلالي كبير</translation>
+    </message>
+    <message>
+        <location filename="../src/services/booksettings/BookSettings.cpp" line="196"/>
+        <source>Small caps first line</source>
+        <translation>السطر الأول بأحرف كبيرة صغيرة</translation>
     </message>
 </context>
 <context>
     <name>BookWorkspace</name>
     <message>
-        <location filename="../src/pages/bookworkspace/BookWorkspace.cpp" line="70"/>
+        <location filename="../src/pages/bookworkspace/BookWorkspace.cpp" line="72"/>
         <source>%1 — coming soon</source>
         <translation>%1 — قريبًا</translation>
     </message>
     <message>
-        <location filename="../src/pages/bookworkspace/BookWorkspace.cpp" line="133"/>
+        <location filename="../src/pages/bookworkspace/BookWorkspace.cpp" line="157"/>
         <source>Save Failed</source>
         <translation>فشل الحفظ</translation>
     </message>
     <message>
-        <location filename="../src/pages/bookworkspace/BookWorkspace.cpp" line="134"/>
+        <location filename="../src/pages/bookworkspace/BookWorkspace.cpp" line="158"/>
         <source>The book could not be saved to &quot;%1&quot;.
 
 Your changes are still open here but are NOT on disk yet. Check that the folder still exists, that you can write to it, and that the disk is not full, then save again. Keep StoryMaker open until a save succeeds.</source>
@@ -1380,7 +1570,7 @@ Your changes are still open here but are NOT on disk yet. Check that the folder 
         <translation>جزء</translation>
     </message>
     <message>
-        <location filename="../src/models/Book.cpp" line="80"/>
+        <location filename="../src/models/Book.cpp" line="83"/>
         <source>Part %1</source>
         <translation>جزء %1</translation>
     </message>
@@ -1424,54 +1614,73 @@ Your changes are still open here but are NOT on disk yet. Check that the folder 
 <context>
     <name>LegacyProjectImporter</name>
     <message>
-        <location filename="../src/services/legacyimport/LegacyProjectImporter.cpp" line="331"/>
+        <location filename="../src/services/legacyimport/LegacyProjectImporter.cpp" line="21"/>
         <source>The selected file does not exist.</source>
         <translation>الملف المحدد غير موجود.</translation>
     </message>
     <message>
-        <location filename="../src/services/legacyimport/LegacyProjectImporter.cpp" line="337"/>
+        <location filename="../src/services/legacyimport/LegacyProjectImporter.cpp" line="25"/>
+        <source>Could not create &quot;%1&quot; -- a file already exists there.</source>
+        <translation>تعذّر إنشاء «%1»: يوجد ملف بهذا الاسم بالفعل.</translation>
+    </message>
+    <message>
+        <location filename="../src/services/legacyimport/LegacyProjectImporter.cpp" line="33"/>
         <source>&quot;%1&quot; could not be opened -- it may not be a valid StoryMaker book.</source>
         <translation>تعذّر فتح “%1”؛ ربما لا يكون كتاب StoryMaker صالحًا.</translation>
     </message>
     <message>
-        <location filename="../src/services/legacyimport/LegacyProjectImporter.cpp" line="346"/>
+        <location filename="../src/services/legacyimport/LegacyProjectImporter.cpp" line="38"/>
         <source>&quot;%1&quot; does not look like an old-format StoryMaker book (no metadata file).</source>
         <translation>لا يبدو أن “%1” كتاب StoryMaker بالتنسيق القديم (لا يحتوي على ملف بيانات وصفية).</translation>
     </message>
     <message>
-        <location filename="../src/services/legacyimport/LegacyProjectImporter.cpp" line="372"/>
-        <source>Could not create &quot;%1&quot; -- a file may already exist there.</source>
-        <translation>تعذّر إنشاء “%1”؛ ربما يوجد ملف بالفعل في ذلك الموقع.</translation>
+        <location filename="../src/services/legacyimport/LegacyProjectImporter.cpp" line="70"/>
+        <source>The imported book could not be saved.</source>
+        <translation>تعذّر حفظ الكتاب المستورد.</translation>
     </message>
+</context>
+<context>
+    <name>LegacyToJsonMigration</name>
     <message>
-        <location filename="../src/services/legacyimport/LegacyProjectImporter.cpp" line="379"/>
-        <source>The new book could not be opened after creating it.</source>
-        <translation>تعذّر فتح الكتاب الجديد بعد إنشائه.</translation>
-    </message>
-    <message>
-        <location filename="../src/services/legacyimport/LegacyProjectImporter.cpp" line="385"/>
-        <source>The new book&apos;s contents could not be loaded after creating it.</source>
-        <translation>تعذّر تحميل محتوى الكتاب الجديد بعد إنشائه.</translation>
-    </message>
-    <message>
-        <location filename="../src/services/legacyimport/LegacyProjectImporter.cpp" line="414"/>
-        <source>The cover image could not be copied and was skipped.</source>
-        <translation>تعذّر نسخ صورة الغلاف وتم تخطيها.</translation>
-    </message>
-    <message>
-        <location filename="../src/services/legacyimport/LegacyProjectImporter.cpp" line="417"/>
-        <source>The cover image could not be found at its original location (&quot;%1&quot;) and was skipped.</source>
-        <translation>تعذّر العثور على صورة الغلاف في موقعها الأصلي (“%1”) وتم تخطيها.</translation>
-    </message>
-    <message>
-        <location filename="../src/services/legacyimport/LegacyProjectImporter.cpp" line="504"/>
+        <location filename="../src/services/bookformat/migrations/LegacyToJsonMigration.cpp" line="430"/>
         <source>Note positions are approximate -- the old format stored raw pixel coordinates with no fixed frame of reference.</source>
         <translation>مواضع الملاحظات تقريبية؛ فقد كان التنسيق القديم يخزّن إحداثيات بكسل خام دون إطار مرجعي ثابت.</translation>
     </message>
     <message>
-        <location filename="../src/services/legacyimport/LegacyProjectImporter.cpp" line="581"/>
-        <source>The imported book could not be saved.</source>
-        <translation>تعذّر حفظ الكتاب المستورد.</translation>
+        <location filename="../src/services/bookformat/migrations/LegacyToJsonMigration.cpp" line="516"/>
+        <source>Converts a book from the old StoryMaker for Windows: chapters, characters, locations, notes, chronology, plots and workbench files are carried over.</source>
+        <translation>يحوّل كتابًا من StoryMaker القديم لنظام Windows: تُنقل الفصول والشخصيات والأماكن والملاحظات والتسلسل الزمني والحبكات وملفات منضدة العمل.</translation>
+    </message>
+    <message>
+        <location filename="../src/services/bookformat/migrations/LegacyToJsonMigration.cpp" line="524"/>
+        <source>This does not look like a book from the old StoryMaker (it has no metadata file).</source>
+        <translation>لا يبدو هذا كتابًا من StoryMaker القديم (لا يحتوي على ملف بيانات وصفية).</translation>
+    </message>
+    <message>
+        <location filename="../src/services/bookformat/migrations/LegacyToJsonMigration.cpp" line="542"/>
+        <source>The old book files could not be cleared away.</source>
+        <translation>تعذّرت إزالة ملفات الكتاب القديمة.</translation>
+    </message>
+    <message>
+        <location filename="../src/services/bookformat/migrations/LegacyToJsonMigration.cpp" line="548"/>
+        <source>The book&apos;s images could not be moved.</source>
+        <translation>تعذّر نقل صور الكتاب.</translation>
+    </message>
+    <message>
+        <location filename="../src/services/bookformat/migrations/LegacyToJsonMigration.cpp" line="555"/>
+        <location filename="../src/services/bookformat/migrations/LegacyToJsonMigration.cpp" line="607"/>
+        <source>The converted book could not be written. Check that the disk is not full.</source>
+        <translation>تعذّرت كتابة الكتاب المحوَّل. تأكد من أن القرص غير ممتلئ.</translation>
+    </message>
+    <message>
+        <location filename="../src/services/bookformat/migrations/LegacyToJsonMigration.cpp" line="571"/>
+        <source>The cover image could not be copied and was skipped.</source>
+        <translation>تعذّر نسخ صورة الغلاف وتم تخطيها.</translation>
+    </message>
+    <message>
+        <location filename="../src/services/bookformat/migrations/LegacyToJsonMigration.cpp" line="574"/>
+        <source>The cover image could not be found at its original location (&quot;%1&quot;) and was skipped.</source>
+        <translation>تعذّر العثور على صورة الغلاف في موقعها الأصلي (“%1”) وتم تخطيها.</translation>
     </message>
 </context>
 <context>
@@ -1647,7 +1856,7 @@ Your changes are still open here but are NOT on disk yet. Check that the folder 
     </message>
     <message>
         <location filename="../src/pages/mainpage/MainPage.cpp" line="279"/>
-        <location filename="../src/pages/mainpage/MainPage.cpp" line="309"/>
+        <location filename="../src/pages/mainpage/MainPage.cpp" line="310"/>
         <source>Import Book</source>
         <translation>استيراد كتاب</translation>
     </message>
@@ -1667,70 +1876,70 @@ Your changes are still open here but are NOT on disk yet. Check that the folder 
         <translation>كتاب StoryMaker (*.bkf)</translation>
     </message>
     <message>
-        <location filename="../src/pages/mainpage/MainPage.cpp" line="292"/>
-        <location filename="../src/pages/mainpage/MainPage.cpp" line="302"/>
+        <location filename="../src/pages/mainpage/MainPage.cpp" line="293"/>
+        <location filename="../src/pages/mainpage/MainPage.cpp" line="303"/>
         <source>Cannot Import Book</source>
         <translation>لا يمكن استيراد الكتاب</translation>
     </message>
     <message>
-        <location filename="../src/pages/mainpage/MainPage.cpp" line="293"/>
+        <location filename="../src/pages/mainpage/MainPage.cpp" line="294"/>
         <source>A file named &quot;%1&quot; already exists in this folder. Rename or remove it, then try again.</source>
         <translation>يوجد بالفعل ملف باسم “%1” في هذا المجلد. أعد تسميته أو احذفه، ثم حاول مرة أخرى.</translation>
     </message>
     <message>
-        <location filename="../src/pages/mainpage/MainPage.cpp" line="306"/>
+        <location filename="../src/pages/mainpage/MainPage.cpp" line="307"/>
         <source>&quot;%1&quot; was imported successfully.</source>
         <translation>تم استيراد “%1” بنجاح.</translation>
     </message>
     <message>
-        <location filename="../src/pages/mainpage/MainPage.cpp" line="341"/>
+        <location filename="../src/pages/mainpage/MainPage.cpp" line="342"/>
         <source>Show Backups</source>
         <translation>عرض النسخ الاحتياطية</translation>
     </message>
     <message>
-        <location filename="../src/pages/mainpage/MainPage.cpp" line="342"/>
-        <location filename="../src/pages/mainpage/MainPage.cpp" line="361"/>
+        <location filename="../src/pages/mainpage/MainPage.cpp" line="343"/>
+        <location filename="../src/pages/mainpage/MainPage.cpp" line="362"/>
         <source>Delete</source>
         <translation>حذف</translation>
     </message>
     <message>
-        <location filename="../src/pages/mainpage/MainPage.cpp" line="357"/>
+        <location filename="../src/pages/mainpage/MainPage.cpp" line="358"/>
         <source>Cannot Delete Book</source>
         <translation>تعذر حذف الكتاب</translation>
     </message>
     <message>
-        <location filename="../src/pages/mainpage/MainPage.cpp" line="357"/>
+        <location filename="../src/pages/mainpage/MainPage.cpp" line="358"/>
         <source>This book is currently open and cannot be deleted.</source>
         <translation>هذا الكتاب مفتوح حاليًا ولا يمكن حذفه.</translation>
     </message>
     <message>
-        <location filename="../src/pages/mainpage/MainPage.cpp" line="362"/>
+        <location filename="../src/pages/mainpage/MainPage.cpp" line="363"/>
         <source>Delete &quot;%1&quot;? This cannot be undone.</source>
         <translation>حذف &quot;%1&quot;؟ لا يمكن التراجع عن هذا الإجراء.</translation>
     </message>
     <message>
-        <location filename="../src/pages/mainpage/MainPage.cpp" line="453"/>
-        <location filename="../src/pages/mainpage/MainPage.cpp" line="459"/>
+        <location filename="../src/pages/mainpage/MainPage.cpp" line="454"/>
+        <location filename="../src/pages/mainpage/MainPage.cpp" line="460"/>
         <source>Cannot Open Book</source>
         <translation>تعذر فتح الكتاب</translation>
     </message>
     <message>
-        <location filename="../src/pages/mainpage/MainPage.cpp" line="451"/>
+        <location filename="../src/pages/mainpage/MainPage.cpp" line="452"/>
         <source>It is currently open in %1 on %2.</source>
         <translation>إنه مفتوح حاليًا في %1 على %2.</translation>
     </message>
     <message>
-        <location filename="../src/pages/mainpage/MainPage.cpp" line="452"/>
+        <location filename="../src/pages/mainpage/MainPage.cpp" line="453"/>
         <source>It is currently open elsewhere.</source>
         <translation>إنه مفتوح حاليًا في مكان آخر.</translation>
     </message>
     <message>
-        <location filename="../src/pages/mainpage/MainPage.cpp" line="460"/>
+        <location filename="../src/pages/mainpage/MainPage.cpp" line="461"/>
         <source>The book could not be opened. The file may be missing or corrupted.</source>
         <translation>تعذر فتح الكتاب. قد يكون الملف مفقودًا أو تالفًا.</translation>
     </message>
     <message>
-        <location filename="../src/pages/mainpage/MainPage.cpp" line="406"/>
+        <location filename="../src/pages/mainpage/MainPage.cpp" line="407"/>
         <source>%1
 %2
 Opened: %3</source>
@@ -1742,33 +1951,43 @@ Opened: %3</source>
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26"/>
-        <location filename="../src/MainWindow.cpp" line="64"/>
+        <location filename="../src/MainWindow.cpp" line="29"/>
+        <location filename="../src/MainWindow.cpp" line="138"/>
         <source>StoryMaker</source>
         <translation>StoryMaker</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="70"/>
+        <location filename="../src/MainWindow.cpp" line="42"/>
+        <source>Cannot Open Book</source>
+        <translation>تعذّر فتح الكتاب</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="43"/>
+        <source>&quot;%1&quot; could not be loaded. The file may be damaged, or not a StoryMaker book.</source>
+        <translation>تعذّر تحميل «%1». قد يكون الملف تالفًا أو ليس كتابًا من StoryMaker.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="144"/>
         <source>%1[*] - StoryMaker</source>
         <translation>%1[*] - StoryMaker</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="79"/>
+        <location filename="../src/MainWindow.cpp" line="153"/>
         <source>Unsaved Changes</source>
         <translation>تغييرات غير محفوظة</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="80"/>
+        <location filename="../src/MainWindow.cpp" line="154"/>
         <source>Save changes before closing?</source>
         <translation>هل تريد حفظ التغييرات قبل الإغلاق؟</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="93"/>
+        <location filename="../src/MainWindow.cpp" line="169"/>
         <source>Save Failed</source>
         <translation>فشل الحفظ</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="94"/>
+        <location filename="../src/MainWindow.cpp" line="170"/>
         <source>The book could not be saved to &quot;%1&quot;. Check that the folder still exists, that you can write to it, and that the disk is not full.
 
 Close anyway and lose the unsaved changes?</source>
@@ -1777,38 +1996,38 @@ Close anyway and lose the unsaved changes?</source>
 هل تريد الإغلاق على أي حال وفقدان التغييرات غير المحفوظة؟</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="125"/>
-        <location filename="../src/MainWindow.cpp" line="158"/>
+        <location filename="../src/MainWindow.cpp" line="210"/>
+        <location filename="../src/MainWindow.cpp" line="245"/>
         <source>Recover Unsaved Work</source>
         <translation>استعادة العمل غير المحفوظ</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="126"/>
+        <location filename="../src/MainWindow.cpp" line="211"/>
         <source>StoryMaker did not close properly the last time &quot;%1&quot; was open (%2).</source>
         <translation>لم يُغلق StoryMaker بشكل سليم في آخر مرة كان «%1» مفتوحًا (%2).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="129"/>
+        <location filename="../src/MainWindow.cpp" line="214"/>
         <source>Recover the work from that session? Recovering opens the book with those changes still unsaved, so you can check them before saving. Discarding deletes them for good.</source>
         <translation>هل تريد استعادة العمل من تلك الجلسة؟ الاستعادة تفتح الكتاب وتلك التغييرات ما زالت غير محفوظة، لتتمكن من مراجعتها قبل الحفظ. التجاهل يحذفها نهائيًا.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="132"/>
+        <location filename="../src/MainWindow.cpp" line="217"/>
         <source>Recover</source>
         <translation>استعادة</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="133"/>
+        <location filename="../src/MainWindow.cpp" line="218"/>
         <source>Discard</source>
         <translation>تجاهل</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="134"/>
+        <location filename="../src/MainWindow.cpp" line="219"/>
         <source>Decide Later</source>
         <translation>القرار لاحقًا</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="159"/>
+        <location filename="../src/MainWindow.cpp" line="246"/>
         <source>That session could not be recovered. Its files were left in place at:
 %1</source>
         <translation>تعذّرت استعادة تلك الجلسة. تُركت ملفاتها في مكانها:
@@ -1928,213 +2147,739 @@ Close anyway and lose the unsaved changes?</source>
     </message>
 </context>
 <context>
+    <name>PdfCoverExporter</name>
+    <message>
+        <location filename="../src/services/pdfexporter/PdfCoverExporter.cpp" line="170"/>
+        <source>Front cover image</source>
+        <translation>صورة الغلاف الأمامي</translation>
+    </message>
+    <message>
+        <location filename="../src/services/pdfexporter/PdfCoverExporter.cpp" line="176"/>
+        <source>Back cover image</source>
+        <translation>صورة الغلاف الخلفي</translation>
+    </message>
+    <message>
+        <location filename="../src/services/pdfexporter/PdfCoverExporter.cpp" line="290"/>
+        <source>Barcode</source>
+        <translation>الرمز الشريطي</translation>
+    </message>
+    <message>
+        <location filename="../src/services/pdfexporter/PdfCoverExporter.cpp" line="315"/>
+        <source>%1 - cover</source>
+        <translation>%1 - الغلاف</translation>
+    </message>
+    <message>
+        <location filename="../src/services/pdfexporter/PdfCoverExporter.cpp" line="330"/>
+        <location filename="../src/services/pdfexporter/PdfCoverExporter.cpp" line="336"/>
+        <source>Could not create the PDF file at &quot;%1&quot;.</source>
+        <translation>تعذّر إنشاء ملف PDF في «%1».</translation>
+    </message>
+    <message>
+        <location filename="../src/services/pdfexporter/PdfCoverExporter.cpp" line="345"/>
+        <source>Unexpected error while generating the cover PDF.</source>
+        <translation>حدث خطأ غير متوقع أثناء إنشاء ملف PDF للغلاف.</translation>
+    </message>
+</context>
+<context>
     <name>PdfExportPage</name>
     <message>
-        <location filename="../src/pages/export/PdfExportPage.cpp" line="47"/>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="78"/>
         <source>Title Page</source>
         <translation>صفحة العنوان</translation>
     </message>
     <message>
-        <location filename="../src/pages/export/PdfExportPage.cpp" line="48"/>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="79"/>
         <source>Chapter Headings</source>
         <translation>عناوين الفصول</translation>
     </message>
     <message>
-        <location filename="../src/pages/export/PdfExportPage.cpp" line="49"/>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="80"/>
         <source>Body Text</source>
         <translation>نص المتن</translation>
     </message>
     <message>
-        <location filename="../src/pages/export/PdfExportPage.cpp" line="61"/>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="101"/>
         <source>Generate PDF...</source>
         <translation>إنشاء PDF...</translation>
     </message>
     <message>
-        <location filename="../src/pages/export/PdfExportPage.cpp" line="79"/>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="126"/>
         <source>Not exported yet.</source>
         <translation>لم يُصدَّر بعد.</translation>
     </message>
     <message>
-        <location filename="../src/pages/export/PdfExportPage.cpp" line="80"/>
-        <location filename="../src/pages/export/PdfExportPage.cpp" line="383"/>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="127"/>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="890"/>
         <source>Last saved to: %1</source>
         <translation>آخر حفظ في: %1</translation>
     </message>
     <message>
-        <location filename="../src/pages/export/PdfExportPage.cpp" line="85"/>
-        <source>Cover</source>
-        <translation>الغلاف</translation>
-    </message>
-    <message>
-        <location filename="../src/pages/export/PdfExportPage.cpp" line="89"/>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="192"/>
         <source>Change Cover</source>
         <translation>تغيير الغلاف</translation>
     </message>
     <message>
-        <location filename="../src/pages/export/PdfExportPage.cpp" line="93"/>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="198"/>
         <source>Show creation date on cover</source>
         <translation>إظهار تاريخ الإنشاء على الغلاف</translation>
     </message>
     <message>
-        <location filename="../src/pages/export/PdfExportPage.cpp" line="96"/>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="199"/>
         <source>Include a table of contents</source>
         <translation>تضمين جدول محتويات</translation>
     </message>
     <message>
-        <location filename="../src/pages/export/PdfExportPage.cpp" line="106"/>
-        <source>Title, author, and description come from Book Info under Settings.</source>
-        <translation>يُؤخذ العنوان والمؤلف والوصف من معلومات الكتاب ضمن الإعدادات.</translation>
-    </message>
-    <message>
-        <location filename="../src/pages/export/PdfExportPage.cpp" line="115"/>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="402"/>
         <source>Page numbers:</source>
         <translation>أرقام الصفحات:</translation>
     </message>
     <message>
-        <location filename="../src/pages/export/PdfExportPage.cpp" line="141"/>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="250"/>
         <source>Page Setup</source>
         <translation>إعداد الصفحة</translation>
     </message>
     <message>
-        <location filename="../src/pages/export/PdfExportPage.cpp" line="150"/>
-        <source>Landscape orientation</source>
-        <translation>اتجاه أفقي</translation>
-    </message>
-    <message>
-        <location filename="../src/pages/export/PdfExportPage.cpp" line="154"/>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="325"/>
         <source>Page size:</source>
         <translation>حجم الصفحة:</translation>
     </message>
     <message>
-        <location filename="../src/pages/export/PdfExportPage.cpp" line="162"/>
-        <location filename="../src/pages/export/PdfExportPage.cpp" line="197"/>
-        <location filename="../src/pages/export/PdfExportPage.cpp" line="202"/>
-        <location filename="../src/pages/export/PdfExportPage.cpp" line="244"/>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="317"/>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="321"/>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="697"/>
         <source> pt</source>
         <translation> pt</translation>
     </message>
     <message>
-        <location filename="../src/pages/export/PdfExportPage.cpp" line="186"/>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="298"/>
         <source>Top:</source>
         <translation>أعلى:</translation>
     </message>
     <message>
-        <location filename="../src/pages/export/PdfExportPage.cpp" line="188"/>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="300"/>
         <source>Bottom:</source>
         <translation>أسفل:</translation>
     </message>
     <message>
-        <location filename="../src/pages/export/PdfExportPage.cpp" line="190"/>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="757"/>
         <source>Left:</source>
         <translation>يسار:</translation>
     </message>
     <message>
-        <location filename="../src/pages/export/PdfExportPage.cpp" line="192"/>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="758"/>
         <source>Right:</source>
         <translation>يمين:</translation>
     </message>
     <message>
-        <location filename="../src/pages/export/PdfExportPage.cpp" line="206"/>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="330"/>
         <source>First-line indent:</source>
         <translation>مسافة بادئة للسطر الأول:</translation>
     </message>
     <message>
-        <location filename="../src/pages/export/PdfExportPage.cpp" line="207"/>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="331"/>
         <source>Space between paragraphs:</source>
         <translation>المسافة بين الفقرات:</translation>
     </message>
     <message>
-        <location filename="../src/pages/export/PdfExportPage.cpp" line="211"/>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="327"/>
         <source>Margins:</source>
         <translation>الهوامش:</translation>
     </message>
     <message>
-        <location filename="../src/pages/export/PdfExportPage.cpp" line="255"/>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="395"/>
+        <source>Adds blank pages at the end. Some printers need the page count to be even or a multiple of 4; books printed in signatures, a multiple of 16 or 32.</source>
+        <translation>يضيف صفحات فارغة في النهاية. تحتاج بعض المطابع أن يكون عدد الصفحات زوجيًا أو من مضاعفات 4، والكتب المطبوعة بالملازم من مضاعفات 16 أو 32.</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="703"/>
         <source>Left</source>
         <translation>يسار</translation>
     </message>
     <message>
-        <location filename="../src/pages/export/PdfExportPage.cpp" line="256"/>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="704"/>
         <source>Center</source>
         <translation>توسيط</translation>
     </message>
     <message>
-        <location filename="../src/pages/export/PdfExportPage.cpp" line="257"/>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="705"/>
         <source>Right</source>
         <translation>يمين</translation>
     </message>
     <message>
-        <location filename="../src/pages/export/PdfExportPage.cpp" line="258"/>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="706"/>
         <source>Justify</source>
         <translation>ضبط</translation>
     </message>
     <message>
-        <location filename="../src/pages/export/PdfExportPage.cpp" line="261"/>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="709"/>
         <source>Bold</source>
         <translation>عريض</translation>
     </message>
     <message>
-        <location filename="../src/pages/export/PdfExportPage.cpp" line="263"/>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="710"/>
         <source>Italic</source>
         <translation>مائل</translation>
     </message>
     <message>
-        <location filename="../src/pages/export/PdfExportPage.cpp" line="272"/>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="718"/>
         <source>Font:</source>
         <translation>الخط:</translation>
     </message>
     <message>
-        <location filename="../src/pages/export/PdfExportPage.cpp" line="273"/>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="719"/>
         <source>Size:</source>
         <translation>الحجم:</translation>
     </message>
     <message>
-        <location filename="../src/pages/export/PdfExportPage.cpp" line="274"/>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="720"/>
         <source>Color:</source>
         <translation>اللون:</translation>
     </message>
     <message>
-        <location filename="../src/pages/export/PdfExportPage.cpp" line="275"/>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="721"/>
         <source>Align:</source>
         <translation>المحاذاة:</translation>
     </message>
     <message>
-        <location filename="../src/pages/export/PdfExportPage.cpp" line="287"/>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="170"/>
         <source>Choose Color</source>
         <translation>اختيار اللون</translation>
     </message>
     <message>
-        <location filename="../src/pages/export/PdfExportPage.cpp" line="351"/>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="97"/>
+        <source>Check for Printing...</source>
+        <translation>فحص للطباعة...</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="98"/>
+        <source>Look for things print shops commonly reject: page count, fonts, image resolution, margins, spine width.</source>
+        <translation>يبحث عمّا ترفضه المطابع عادةً: عدد الصفحات، والخطوط، ودقة الصور، والهوامش، وعرض كعب الكتاب.</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="100"/>
+        <source>Preview...</source>
+        <translation>معاينة...</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="152"/>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="287"/>
+        <source> mm</source>
+        <translation> مم</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="184"/>
+        <source>Title Page and Front Matter</source>
+        <translation>صفحة العنوان والصفحات التمهيدية</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="186"/>
+        <source>Print book layout</source>
+        <translation>تنسيق الكتاب المطبوع</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="187"/>
+        <source>Start with a half-title page, a blank page, the title page and a copyright page instead of a cover page, and lay out part, dedication and epigraph pages the way printed books do.</source>
+        <translation>يبدأ بصفحة العنوان المختصر، ثم صفحة فارغة، ثم صفحة العنوان وصفحة حقوق النشر بدلًا من صفحة الغلاف، ويُنسّق صفحات الأجزاء والإهداء والاستهلال كما في الكتب المطبوعة.</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="195"/>
+        <source>Image for the first page of the PDF. Not used in print book layout: a printed book&apos;s cover is a separate file (see Print Cover).</source>
+        <translation>صورة الصفحة الأولى من ملف PDF. لا تُستخدم في تنسيق الكتاب المطبوع: غلاف الكتاب المطبوع ملف منفصل (انظر غلاف الطباعة).</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="204"/>
+        <source>Title, subtitle, author, and description come from Book Info under Settings.</source>
+        <translation>يُؤخذ العنوان والعنوان الفرعي والمؤلف والوصف من «معلومات الكتاب» في الإعدادات.</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="212"/>
+        <source>Copyright Page</source>
+        <translation>صفحة حقوق النشر</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="224"/>
+        <source>© %1 Author. All rights reserved.</source>
+        <translation>© %1 المؤلف. جميع الحقوق محفوظة.</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="232"/>
+        <source>Copyright notice:</source>
+        <translation>إشعار حقوق النشر:</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="233"/>
+        <source>Edition:</source>
+        <translation>الطبعة:</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="233"/>
+        <source>e.g. First edition: March 2027</source>
+        <translation>مثال: الطبعة الأولى: مارس 2027</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="234"/>
+        <source>ISBN:</source>
+        <translation>ردمك (ISBN):</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="234"/>
+        <source>The print edition&apos;s own ISBN</source>
+        <translation>الرقم الدولي الخاص بالطبعة الورقية</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="235"/>
+        <source>Legal deposit:</source>
+        <translation>رقم الإيداع القانوني:</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="235"/>
+        <source>If your country requires one</source>
+        <translation>إن كان بلدك يشترطه</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="236"/>
+        <source>Publisher:</source>
+        <translation>الناشر:</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="236"/>
+        <source>Also shown at the foot of the title page</source>
+        <translation>يظهر أيضًا أسفل صفحة العنوان</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="258"/>
+        <source>Custom size</source>
+        <translation>حجم مخصّص</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="261"/>
+        <source>Landscape</source>
+        <translation>أفقي</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="270"/>
+        <source>Width:</source>
+        <translation>العرض:</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="272"/>
+        <source>Height:</source>
+        <translation>الارتفاع:</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="307"/>
+        <source>Mirror margins on facing pages</source>
+        <translation>هوامش متناظرة في الصفحات المتقابلة</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="308"/>
+        <source>Left becomes the inside margin (next to the spine) and right the outside one, swapped on left-hand pages. Printed books need a wider inside margin.</source>
+        <translation>يصبح الهامش الأيسر هو الداخلي (بجوار الكعب) والأيمن هو الخارجي، ويتبادلان في الصفحات اليسرى. تحتاج الكتب المطبوعة إلى هامش داخلي أعرض.</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="312"/>
+        <source>Extra paper around each page that is trimmed off after printing. Printers usually ask for 3 mm if anything reaches the page edge.</source>
+        <translation>ورق إضافي حول كل صفحة يُقصّ بعد الطباعة. تطلب المطابع عادةً 3 مم إذا امتد أي شيء إلى حافة الصفحة.</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="329"/>
+        <source>Bleed:</source>
+        <translation>هامش القصّ:</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="356"/>
+        <source>Page Numbers and Chapters</source>
+        <translation>أرقام الصفحات والفصول</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="379"/>
+        <source>A line at the top of each text page: the first on left-hand pages, the second on right-hand pages.</source>
+        <translation>سطر أعلى كل صفحة نص: الأول في الصفحات اليسرى، والثاني في الصفحات اليمنى.</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="382"/>
+        <source>No page number on a chapter&apos;s first page</source>
+        <translation>بلا رقم صفحة في الصفحة الأولى من كل فصل</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="384"/>
+        <source>Start chapters on a right-hand page</source>
+        <translation>بدء الفصول في صفحة يمنى</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="385"/>
+        <source>Adds a blank page before a chapter when it would otherwise start on a left-hand page.</source>
+        <translation>يضيف صفحة فارغة قبل الفصل عندما يكون سيبدأ في صفحة يسرى.</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="389"/>
+        <source>No</source>
+        <translation>لا</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="390"/>
+        <source>To an even number</source>
+        <translation>حتى عدد زوجي</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="391"/>
+        <source>To a multiple of 4</source>
+        <translation>حتى مضاعف للعدد 4</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="393"/>
+        <source>To a multiple of %1</source>
+        <translation>حتى مضاعف للعدد %1</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="398"/>
+        <source>Extra space above each chapter title -- printed books often start chapters a third of the way down the page.</source>
+        <translation>مسافة إضافية فوق عنوان كل فصل؛ كثيرًا ما تبدأ الكتب المطبوعة الفصول على بُعد ثلث الصفحة من أعلاها.</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="403"/>
+        <source>Position:</source>
+        <translation>الموضع:</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="405"/>
+        <source>Running heads:</source>
+        <translation>الترويسة المتكررة:</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="407"/>
+        <source>Space above chapter titles:</source>
+        <translation>المسافة فوق عناوين الفصول:</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="408"/>
+        <source>Add blank pages at the end:</source>
+        <translation>إضافة صفحات فارغة في النهاية:</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="433"/>
+        <source>Typography</source>
+        <translation>الطباعة والتنضيد</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="435"/>
+        <source>Hyphenate</source>
+        <translation>تقسيم الكلمات بواصلة</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="436"/>
+        <source>Breaks long words at the end of lines, so justified text doesn&apos;t open wide gaps between words.</source>
+        <translation>يقسّم الكلمات الطويلة في نهايات الأسطر كي لا يترك النص المضبوط فراغات واسعة بين الكلمات.</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="443"/>
+        <source>No hyphenation dictionaries found</source>
+        <translation>لم يُعثر على قواميس لتقسيم الكلمات</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="462"/>
+        <source>Avoid widows and orphans</source>
+        <translation>تجنّب الأسطر الأرملة واليتيمة</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="463"/>
+        <source>Never leaves a paragraph&apos;s first or last line alone at the bottom or top of a page, and keeps headings and scene breaks with the text after them.</source>
+        <translation>لا يترك أبدًا السطر الأول أو الأخير من فقرة وحيدًا أسفل الصفحة أو أعلاها، ويُبقي العناوين وفواصل المشاهد مع النص الذي يليها.</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="467"/>
+        <source>Keep as written</source>
+        <translation>كما هو مكتوب</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="472"/>
+        <source>Blank line</source>
+        <translation>سطر فارغ</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="479"/>
+        <source>A paragraph that is only a scene-break mark (***, * * *, #, ---) is centered and replaced with this.</source>
+        <translation>الفقرة التي لا تحتوي إلا على علامة فاصل مشهد (***، * * *، #، ---) تُوسَّط وتُستبدل بهذه.</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="482"/>
+        <source>No indent after headings and scene breaks</source>
+        <translation>بلا مسافة بادئة بعد العناوين وفواصل المشاهد</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="490"/>
+        <source>How the first paragraph of each chapter, prologue, foreword and afterword opens.</source>
+        <translation>كيف تبدأ الفقرة الأولى من كل فصل وتمهيد ومقدمة وخاتمة.</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="494"/>
+        <source> lines</source>
+        <translation> أسطر</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="503"/>
+        <source>Scene breaks:</source>
+        <translation>فواصل المشاهد:</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="505"/>
+        <source>Chapter opening:</source>
+        <translation>بداية الفصل:</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="530"/>
+        <source>Printing</source>
+        <translation>الطباعة</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="532"/>
+        <source>PDF/X-4 (print standard)</source>
+        <translation>PDF/X-4 (معيار الطباعة)</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="533"/>
+        <source>Writes the PDF/X-4 print-exchange format. Ask your printer which PDF version they want.</source>
+        <translation>يكتب الملف بصيغة PDF/X-4 لتبادل ملفات الطباعة. اسأل مطبعتك عن إصدار PDF الذي تريده.</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="535"/>
+        <source>Black-and-white interior</source>
+        <translation>الصفحات الداخلية بالأبيض والأسود</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="536"/>
+        <source>Writes every color as grey, for books printed in black and white.</source>
+        <translation>يحوّل كل الألوان إلى رمادي، للكتب المطبوعة بالأبيض والأسود.</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="540"/>
+        <source>Don&apos;t check</source>
+        <translation>بلا فحص</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="542"/>
+        <source>The fewest pages your printer accepts for the chosen paper and binding.</source>
+        <translation>أقل عدد من الصفحات تقبله مطبعتك للورق والتجليد المختارين.</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="546"/>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="627"/>
+        <source> dpi</source>
+        <translation> نقطة/بوصة</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="552"/>
+        <source>Printer&apos;s minimum page count:</source>
+        <translation>الحد الأدنى للصفحات لدى المطبعة:</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="553"/>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="641"/>
+        <source>Minimum image resolution:</source>
+        <translation>أدنى دقة للصور:</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="554"/>
+        <source>&quot;Check for Printing&quot; compares the book against these and other common print-shop requirements.</source>
+        <translation>يقارن «فحص للطباعة» الكتاب بهذه المتطلبات وبمتطلبات شائعة أخرى لدى المطابع.</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="571"/>
+        <source>Print Cover</source>
+        <translation>غلاف الطباعة</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="582"/>
+        <source>Front</source>
+        <translation>الأمامي</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="583"/>
+        <source>Front cover image. Without one, the book&apos;s own cover image is used; without that either, the title as text.</source>
+        <translation>صورة الغلاف الأمامي. إن لم توجد تُستخدم صورة غلاف الكتاب، وإن لم توجد هي أيضًا يُكتب العنوان نصًا.</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="585"/>
+        <source>Back</source>
+        <translation>الخلفي</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="586"/>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="587"/>
+        <source>Clear</source>
+        <translation>إزالة</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="596"/>
+        <source>Background:</source>
+        <translation>الخلفية:</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="598"/>
+        <source>Text:</source>
+        <translation>النص:</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="602"/>
+        <source>Blurb on the back cover</source>
+        <translation>نبذة على الغلاف الخلفي</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="603"/>
+        <source>Title and author on the spine</source>
+        <translation>العنوان والمؤلف على الكعب</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="605"/>
+        <source>Top to bottom</source>
+        <translation>من الأعلى إلى الأسفل</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="606"/>
+        <source>Bottom to top</source>
+        <translation>من الأسفل إلى الأعلى</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="614"/>
+        <source>From page count</source>
+        <translation>حسب عدد الصفحات</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="615"/>
+        <source>Your printer&apos;s cover calculator gives the exact spine width for your page count and paper; type it here.</source>
+        <translation>تعطيك حاسبة الأغلفة لدى مطبعتك عرض الكعب الدقيق لعدد صفحاتك ونوع ورقك؛ اكتبه هنا.</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="619"/>
+        <source>One sheet is two pages. About 0.1 mm for 80 g/m² paper; cream and bulky paper is thicker.</source>
+        <translation>الورقة الواحدة صفحتان. نحو 0.1 مم لورق 80 غ/م²؛ والورق الكريمي والمنفوخ أسمك.</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="623"/>
+        <source>Keep a white box for the barcode</source>
+        <translation>ترك مربع أبيض للرمز الشريطي</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="624"/>
+        <source>50 × 30 mm at the bottom of the back cover, near the spine.</source>
+        <translation>50 × 30 مم أسفل الغلاف الخلفي، بجوار الكعب.</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="630"/>
+        <source>Generate Cover PDF...</source>
+        <translation>إنشاء PDF للغلاف...</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="633"/>
+        <source>Colors:</source>
+        <translation>الألوان:</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="636"/>
+        <source>Spine width:</source>
+        <translation>عرض الكعب:</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="637"/>
+        <source>Paper thickness per sheet:</source>
+        <translation>سُمك الورق لكل ورقة:</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="638"/>
+        <source>Narrowest spine with text:</source>
+        <translation>أضيق كعب يحمل نصًا:</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="639"/>
+        <source>Cover bleed:</source>
+        <translation>هامش القصّ للغلاف:</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="648"/>
+        <source>Back cover, spine and front cover on one sheet, the way print shops ask for it. Each side is the interior&apos;s page size.</source>
+        <translation>الغلاف الخلفي والكعب والغلاف الأمامي على ورقة واحدة كما تطلبها المطابع. كل وجه بحجم صفحة الكتاب الداخلية.</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="757"/>
+        <source>Inside:</source>
+        <translation>الداخلي:</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="758"/>
+        <source>Outside:</source>
+        <translation>الخارجي:</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="809"/>
+        <source>PDF Layout Failed</source>
+        <translation>فشل تنسيق ملف PDF</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="810"/>
+        <source>The book could not be laid out with these settings.</source>
+        <translation>تعذّر تنسيق الكتاب بهذه الإعدادات.</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="826"/>
+        <source>Cover: %1</source>
+        <translation>الغلاف: %1</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="829"/>
+        <source>Check for Printing (%n page(s))</source>
+        <translation>
+            <numerusform>فحص للطباعة (لا صفحات)</numerusform>
+            <numerusform>فحص للطباعة (صفحة واحدة)</numerusform>
+            <numerusform>فحص للطباعة (صفحتان)</numerusform>
+            <numerusform>فحص للطباعة (%n صفحات)</numerusform>
+            <numerusform>فحص للطباعة (%n صفحة)</numerusform>
+            <numerusform>فحص للطباعة (%n صفحة)</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="846"/>
+        <source>Check for Printing</source>
+        <translation>فحص للطباعة</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="848"/>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="915"/>
+        <source>Generate Anyway</source>
+        <translation>إنشاء على أي حال</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="858"/>
         <source>Save PDF As</source>
         <translation>حفظ PDF باسم</translation>
     </message>
     <message>
-        <location filename="../src/pages/export/PdfExportPage.cpp" line="351"/>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="858"/>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="923"/>
         <source>PDF Files (*.pdf)</source>
         <translation>ملفات PDF (*.pdf)</translation>
     </message>
     <message>
-        <location filename="../src/pages/export/PdfExportPage.cpp" line="358"/>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="865"/>
         <source>Generating PDF...</source>
         <translation>جارٍ إنشاء PDF...</translation>
     </message>
     <message>
-        <location filename="../src/pages/export/PdfExportPage.cpp" line="358"/>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="865"/>
         <source>Cancel</source>
         <translation>إلغاء</translation>
     </message>
     <message>
-        <location filename="../src/pages/export/PdfExportPage.cpp" line="359"/>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="866"/>
         <source>Generating PDF</source>
         <translation>جارٍ إنشاء PDF</translation>
     </message>
     <message>
-        <location filename="../src/pages/export/PdfExportPage.cpp" line="390"/>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="894"/>
         <source>PDF Generated</source>
         <translation>تم إنشاء PDF</translation>
     </message>
     <message>
-        <location filename="../src/pages/export/PdfExportPage.cpp" line="391"/>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="895"/>
         <source>The PDF file was generated successfully at:
 %1
 
@@ -2145,72 +2890,202 @@ However, it could not be opened automatically -- you may need to open it yoursel
 ومع ذلك، تعذر فتحه تلقائيًا؛ قد تحتاج إلى فتحه بنفسك.</translation>
     </message>
     <message>
-        <location filename="../src/pages/export/PdfExportPage.cpp" line="395"/>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="899"/>
         <source>PDF Generation Cancelled</source>
         <translation>أُلغي إنشاء PDF</translation>
     </message>
     <message>
-        <location filename="../src/pages/export/PdfExportPage.cpp" line="395"/>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="899"/>
         <source>PDF generation was cancelled.</source>
         <translation>أُلغيت عملية إنشاء PDF.</translation>
     </message>
     <message>
-        <location filename="../src/pages/export/PdfExportPage.cpp" line="397"/>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="901"/>
         <source>PDF Generation Failed</source>
         <translation>فشل إنشاء PDF</translation>
     </message>
     <message>
-        <location filename="../src/pages/export/PdfExportPage.cpp" line="398"/>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="902"/>
         <source>An unexpected error occurred while generating the PDF.</source>
         <translation>حدث خطأ غير متوقع أثناء إنشاء PDF.</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="913"/>
+        <source>Check Cover for Printing</source>
+        <translation>فحص الغلاف للطباعة</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="920"/>
+        <source>%1 - cover.pdf</source>
+        <translation>%1 - الغلاف.pdf</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="922"/>
+        <source>Save Cover PDF As</source>
+        <translation>حفظ PDF الغلاف باسم</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="937"/>
+        <source>Cover PDF Generated</source>
+        <translation>تم إنشاء PDF الغلاف</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="938"/>
+        <source>The cover PDF was generated at:
+%1</source>
+        <translation>تم إنشاء PDF الغلاف في:
+%1</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="941"/>
+        <source>Cover PDF Generation Failed</source>
+        <translation>فشل إنشاء PDF الغلاف</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfExportPage.cpp" line="942"/>
+        <source>An unexpected error occurred while generating the cover PDF.</source>
+        <translation>حدث خطأ غير متوقع أثناء إنشاء PDF الغلاف.</translation>
     </message>
 </context>
 <context>
     <name>PdfExporter</name>
     <message>
-        <location filename="../src/services/pdfexporter/PdfExporter.cpp" line="74"/>
-        <source>Page %1 of %2</source>
-        <translation>صفحة %1 من %2</translation>
-    </message>
-    <message>
-        <location filename="../src/services/pdfexporter/PdfExporter.cpp" line="200"/>
-        <source>Table of Contents</source>
-        <translation>جدول المحتويات</translation>
-    </message>
-    <message>
-        <location filename="../src/services/pdfexporter/PdfExporter.cpp" line="336"/>
-        <source>The page margins leave no room for content.</source>
-        <translation>لا تترك هوامش الصفحة مساحة للمحتوى.</translation>
-    </message>
-    <message>
-        <location filename="../src/services/pdfexporter/PdfExporter.cpp" line="427"/>
-        <source>by %1</source>
-        <translation>بقلم %1</translation>
-    </message>
-    <message>
-        <location filename="../src/services/pdfexporter/PdfExporter.cpp" line="431"/>
-        <source>Created on %1</source>
-        <translation>أُنشئ في %1</translation>
-    </message>
-    <message>
-        <location filename="../src/services/pdfexporter/PdfExporter.cpp" line="499"/>
+        <location filename="../src/services/pdfexporter/PdfExporter.cpp" line="103"/>
         <source>Cancelled.</source>
         <translation>أُلغي.</translation>
     </message>
     <message>
-        <location filename="../src/services/pdfexporter/PdfExporter.cpp" line="502"/>
+        <location filename="../src/services/pdfexporter/PdfExporter.cpp" line="87"/>
+        <location filename="../src/services/pdfexporter/PdfExporter.cpp" line="106"/>
         <source>Could not create the PDF file at &quot;%1&quot;.</source>
         <translation>تعذر إنشاء ملف PDF في &quot;%1&quot;.</translation>
     </message>
     <message>
-        <location filename="../src/services/pdfexporter/PdfExporter.cpp" line="506"/>
+        <location filename="../src/services/pdfexporter/PdfExporter.cpp" line="116"/>
         <source>Unexpected error while generating the PDF: %1</source>
         <translation>خطأ غير متوقع أثناء إنشاء PDF: %1</translation>
     </message>
     <message>
-        <location filename="../src/services/pdfexporter/PdfExporter.cpp" line="509"/>
+        <location filename="../src/services/pdfexporter/PdfExporter.cpp" line="38"/>
+        <location filename="../src/services/pdfexporter/PdfExporter.cpp" line="118"/>
         <source>Unexpected error while generating the PDF.</source>
         <translation>خطأ غير متوقع أثناء إنشاء PDF.</translation>
+    </message>
+    <message>
+        <location filename="../src/services/pdfexporter/PdfPageBoxes.cpp" line="35"/>
+        <source>Could not mark the trim and bleed areas in the PDF.</source>
+        <translation>تعذّر تحديد منطقتي القصّ والهامش الإضافي في ملف PDF.</translation>
+    </message>
+</context>
+<context>
+    <name>PdfLayout</name>
+    <message>
+        <location filename="../src/services/pdfexporter/PdfLayout.cpp" line="272"/>
+        <source>The page margins leave no room for content.</source>
+        <translation>هوامش الصفحة لا تترك مساحة للمحتوى.</translation>
+    </message>
+    <message>
+        <location filename="../src/services/pdfexporter/PdfLayout.cpp" line="284"/>
+        <source>Hyphenation is on but no hyphenation language is chosen, so the text was not hyphenated.</source>
+        <translation>تقسيم الكلمات مفعّل لكن لم تُختر لغة للتقسيم، لذا لم يُقسَّم النص.</translation>
+    </message>
+    <message>
+        <location filename="../src/services/pdfexporter/PdfLayout.cpp" line="285"/>
+        <source>No hyphenation dictionary for &quot;%1&quot; was found, so the text was not hyphenated.</source>
+        <translation>لم يُعثر على قاموس تقسيم للغة «%1»، لذا لم يُقسَّم النص.</translation>
+    </message>
+    <message>
+        <location filename="../src/services/pdfexporter/PdfLayout.cpp" line="326"/>
+        <source>Cover image</source>
+        <translation>صورة الغلاف</translation>
+    </message>
+    <message>
+        <location filename="../src/services/pdfexporter/PdfLayout.cpp" line="701"/>
+        <source>Table of Contents</source>
+        <translation>جدول المحتويات</translation>
+    </message>
+    <message>
+        <location filename="../src/services/pdfexporter/PdfLayout.cpp" line="1086"/>
+        <source>by %1</source>
+        <translation>بقلم %1</translation>
+    </message>
+    <message>
+        <location filename="../src/services/pdfexporter/PdfLayout.cpp" line="1088"/>
+        <source>Created on %1</source>
+        <translation>أُنشئ في %1</translation>
+    </message>
+    <message>
+        <location filename="../src/services/pdfexporter/PdfLayout.cpp" line="1144"/>
+        <source>© %1. All rights reserved.</source>
+        <translation>© %1. جميع الحقوق محفوظة.</translation>
+    </message>
+    <message>
+        <location filename="../src/services/pdfexporter/PdfLayout.cpp" line="1145"/>
+        <source>© %1 %2. All rights reserved.</source>
+        <translation>© %1 %2. جميع الحقوق محفوظة.</translation>
+    </message>
+    <message>
+        <location filename="../src/services/pdfexporter/PdfLayout.cpp" line="1154"/>
+        <source>ISBN: %1</source>
+        <translation>ردمك: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/services/pdfexporter/PdfLayout.cpp" line="1156"/>
+        <source>Legal deposit: %1</source>
+        <translation>رقم الإيداع: %1</translation>
+    </message>
+</context>
+<context>
+    <name>PdfPreviewDialog</name>
+    <message>
+        <location filename="../src/pages/export/PdfPreviewDialog.cpp" line="168"/>
+        <source>Print Preview</source>
+        <translation>معاينة الطباعة</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfPreviewDialog.cpp" line="174"/>
+        <source>Previous</source>
+        <translation>السابق</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfPreviewDialog.cpp" line="175"/>
+        <source>Next</source>
+        <translation>التالي</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfPreviewDialog.cpp" line="178"/>
+        <source>of %1</source>
+        <translation>من %1</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfPreviewDialog.cpp" line="179"/>
+        <source>Show trim and text area</source>
+        <translation>إظهار حدّ القصّ ومساحة النص</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfPreviewDialog.cpp" line="183"/>
+        <source>Page</source>
+        <translation>الصفحة</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfPreviewDialog.cpp" line="197"/>
+        <source>Show trim, folds, safe area and barcode box</source>
+        <translation>إظهار حدّ القصّ والطيّات والمنطقة الآمنة ومربع الرمز الشريطي</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfPreviewDialog.cpp" line="200"/>
+        <source>Spine: %1 mm. Whole sheet with bleed: %2 × %3 mm.</source>
+        <translation>الكعب: %1 مم. الورقة كاملة مع هامش القصّ: %2 × %3 مم.</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfPreviewDialog.cpp" line="216"/>
+        <source>Pages</source>
+        <translation>الصفحات</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PdfPreviewDialog.cpp" line="217"/>
+        <source>Cover</source>
+        <translation>الغلاف</translation>
     </message>
 </context>
 <context>
@@ -2283,14 +3158,131 @@ However, it could not be opened automatically -- you may need to open it yoursel
     </message>
 </context>
 <context>
+    <name>PreflightDialog</name>
+    <message>
+        <location filename="../src/pages/export/PreflightDialog.cpp" line="22"/>
+        <source>No problems found.</source>
+        <translation>لم يُعثر على أي مشكلات.</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PreflightDialog.cpp" line="25"/>
+        <source>Some things may cause problems when the book is printed:</source>
+        <translation>قد تسبّب بعض الأمور مشكلات عند طباعة الكتاب:</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PreflightDialog.cpp" line="26"/>
+        <source>Nothing should stop the book from printing, but note:</source>
+        <translation>لا شيء يُفترض أن يمنع طباعة الكتاب، لكن لاحظ ما يلي:</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PreflightDialog.cpp" line="45"/>
+        <source>Warning</source>
+        <translation>تحذير</translation>
+    </message>
+    <message>
+        <location filename="../src/pages/export/PreflightDialog.cpp" line="45"/>
+        <source>Note</source>
+        <translation>ملاحظة</translation>
+    </message>
+</context>
+<context>
+    <name>PrintPreflight</name>
+    <message>
+        <location filename="../src/services/pdfexporter/PrintPreflight.cpp" line="74"/>
+        <source>The interior has %1 pages; your printer&apos;s minimum is %2.</source>
+        <translation>عدد الصفحات الداخلية %1، والحد الأدنى لدى مطبعتك %2.</translation>
+    </message>
+    <message>
+        <location filename="../src/services/pdfexporter/PrintPreflight.cpp" line="83"/>
+        <source>title</source>
+        <translation>العنوان</translation>
+    </message>
+    <message>
+        <location filename="../src/services/pdfexporter/PrintPreflight.cpp" line="84"/>
+        <source>chapter heading</source>
+        <translation>عنوان الفصل</translation>
+    </message>
+    <message>
+        <location filename="../src/services/pdfexporter/PrintPreflight.cpp" line="85"/>
+        <source>body text</source>
+        <translation>نص المتن</translation>
+    </message>
+    <message>
+        <location filename="../src/services/pdfexporter/PrintPreflight.cpp" line="90"/>
+        <source>The %1 font &quot;%2&quot; isn&apos;t installed, so &quot;%3&quot; will be used instead.</source>
+        <translation>الخط «%2» (%1) غير مثبّت، لذا سيُستخدم «%3» بدلًا منه.</translation>
+    </message>
+    <message>
+        <location filename="../src/services/pdfexporter/PrintPreflight.cpp" line="94"/>
+        <source>The %1 color (%2) isn&apos;t pure black: in a black-and-white book it prints as a pattern of grey dots, which looks less sharp.</source>
+        <translation>لون %1 (%2) ليس أسود خالصًا: في كتاب بالأبيض والأسود يُطبع نقاطًا رمادية متقاربة تبدو أقل حدّة.</translation>
+    </message>
+    <message>
+        <location filename="../src/services/pdfexporter/PrintPreflight.cpp" line="105"/>
+        <location filename="../src/services/pdfexporter/PrintPreflight.cpp" line="167"/>
+        <source>%1 is printed at %2 dpi; at least %3 dpi is recommended.</source>
+        <translation>تُطبع %1 بدقة %2 نقطة/بوصة؛ ويُنصح بـ %3 نقطة/بوصة على الأقل.</translation>
+    </message>
+    <message>
+        <location filename="../src/services/pdfexporter/PrintPreflight.cpp" line="113"/>
+        <source>The inside margin (%1 mm) is narrower than the outside one (%2 mm): text near the spine can disappear into the binding.</source>
+        <translation>الهامش الداخلي (%1 مم) أضيق من الخارجي (%2 مم): قد يختفي النص القريب من الكعب داخل التجليد.</translation>
+    </message>
+    <message>
+        <location filename="../src/services/pdfexporter/PrintPreflight.cpp" line="120"/>
+        <source>A margin is only %1 mm: text that close to the edge may be cut off when the pages are trimmed.</source>
+        <translation>أحد الهوامش %1 مم فقط: قد يُقطع النص القريب من الحافة إلى هذا الحد عند قصّ الصفحات.</translation>
+    </message>
+    <message>
+        <location filename="../src/services/pdfexporter/PrintPreflight.cpp" line="130"/>
+        <source>The interior has no bleed. That&apos;s fine for text-only pages; add 3 mm if anything reaches the page edge or your printer asks for it.</source>
+        <translation>لا يوجد هامش قصّ للصفحات الداخلية. لا بأس بذلك لصفحات النص فقط؛ أضف 3 مم إذا امتد شيء إلى حافة الصفحة أو طلبت مطبعتك ذلك.</translation>
+    </message>
+    <message>
+        <location filename="../src/services/pdfexporter/PrintPreflight.cpp" line="134"/>
+        <source>The page count (%1) is odd; printers add a blank page at the end.</source>
+        <translation>عدد الصفحات (%1) فردي؛ تضيف المطابع صفحة فارغة في النهاية.</translation>
+    </message>
+    <message>
+        <location filename="../src/services/pdfexporter/PrintPreflight.cpp" line="137"/>
+        <source>The book has no author, so the title page shows none.</source>
+        <translation>لا يوجد مؤلف للكتاب، لذا لا تُظهر صفحة العنوان أي مؤلف.</translation>
+    </message>
+    <message>
+        <location filename="../src/services/pdfexporter/PrintPreflight.cpp" line="152"/>
+        <source>The spine is %1 mm wide, under the %2 mm needed for text, so it is left blank.</source>
+        <translation>عرض الكعب %1 مم، أقل من %2 مم اللازمة للنص، لذا يُترك فارغًا.</translation>
+    </message>
+    <message>
+        <location filename="../src/services/pdfexporter/PrintPreflight.cpp" line="156"/>
+        <source>The spine width (%1 mm) is estimated from %2 pages. Use the width from your printer&apos;s cover calculator if it has one.</source>
+        <translation>عرض الكعب (%1 مم) مُقدَّر من %2 صفحة. استخدم العرض من حاسبة الأغلفة لدى مطبعتك إن وُجدت.</translation>
+    </message>
+    <message>
+        <location filename="../src/services/pdfexporter/PrintPreflight.cpp" line="162"/>
+        <source>There is no front cover image, so the front shows the title as text.</source>
+        <translation>لا توجد صورة للغلاف الأمامي، لذا يظهر العنوان عليه نصًا.</translation>
+    </message>
+    <message>
+        <location filename="../src/services/pdfexporter/PrintPreflight.cpp" line="173"/>
+        <source>The blurb is too long for the back cover; the end of it is cut off.</source>
+        <translation>النبذة أطول من أن تتسع للغلاف الخلفي؛ فيُقطع آخرها.</translation>
+    </message>
+    <message>
+        <location filename="../src/services/pdfexporter/PrintPreflight.cpp" line="176"/>
+        <source>The cover has no bleed; printers almost always ask for 3 mm.</source>
+        <translation>لا يوجد هامش قصّ للغلاف؛ تطلب المطابع 3 مم في أغلب الأحيان.</translation>
+    </message>
+</context>
+<context>
     <name>QObject</name>
     <message>
-        <location filename="../src/main.cpp" line="102"/>
+        <location filename="../src/main.cpp" line="103"/>
         <source>Cannot Open Book</source>
         <translation>تعذر فتح الكتاب</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="103"/>
+        <location filename="../src/main.cpp" line="104"/>
         <source>&quot;%1&quot; could not be opened. It may be missing, corrupted, or already open elsewhere. Starting on the welcome page instead.</source>
         <translation>تعذر فتح &quot;%1&quot;. قد يكون مفقودًا أو تالفًا أو مفتوحًا بالفعل في مكان آخر. سيتم البدء من صفحة الترحيب بدلًا من ذلك.</translation>
     </message>
@@ -2538,10 +3530,6 @@ However, it could not be opened automatically -- you may need to open it yoursel
         <translation>لا يتوفر في هذا الإصدار سوى الإنجليزية ما لم يتم تثبيت كتالوجات الترجمة (ملفات ‎.qm) بجانب البرنامج؛ راجع مجلد “translations” بجانب الملف التنفيذي. ستحتفظ الصفحات المفتوحة بالفعل بنصها الحالي حتى تتم إعادة تشغيل StoryMaker، وسيُعرض عليك القيام بذلك تلقائيًا فور اختيار لغة أدناه.</translation>
     </message>
     <message>
-        <source>Only English ships with this build unless translation catalogs (.qm files) are installed alongside the program -- see the &quot;translations&quot; folder next to the executable. Already-open pages keep their current text when you switch; reopening the book (or restarting StoryMaker) applies the new language everywhere.</source>
-        <translation type="vanished">يتضمن هذا الإصدار اللغة الإنجليزية فقط ما لم تُثبَّت كتالوجات الترجمة (ملفات .qm) بجانب البرنامج؛ راجع مجلد &quot;translations&quot; بجانب الملف التنفيذي. تحتفظ الصفحات المفتوحة بالفعل بنصها الحالي عند تغيير اللغة؛ لتطبيق اللغة الجديدة في كل مكان، أعد فتح الكتاب (أو أعد تشغيل StoryMaker).</translation>
-    </message>
-    <message>
         <location filename="../src/pages/settings/SettingsPage.cpp" line="192"/>
         <source>Interface language:</source>
         <translation>لغة الواجهة:</translation>
@@ -2626,6 +3614,10 @@ However, it could not be opened automatically -- you may need to open it yoursel
         <location filename="../src/pages/settings/SettingsPage.cpp" line="307"/>
         <source>Location Templates</source>
         <translation>قوالب الأماكن</translation>
+    </message>
+    <message>
+        <source>Only English ships with this build unless translation catalogs (.qm files) are installed alongside the program -- see the &quot;translations&quot; folder next to the executable. Already-open pages keep their current text when you switch; reopening the book (or restarting StoryMaker) applies the new language everywhere.</source>
+        <translation type="vanished">يتضمن هذا الإصدار اللغة الإنجليزية فقط ما لم تُثبَّت كتالوجات الترجمة (ملفات .qm) بجانب البرنامج؛ راجع مجلد &quot;translations&quot; بجانب الملف التنفيذي. تحتفظ الصفحات المفتوحة بالفعل بنصها الحالي عند تغيير اللغة؛ لتطبيق اللغة الجديدة في كل مكان، أعد فتح الكتاب (أو أعد تشغيل StoryMaker).</translation>
     </message>
 </context>
 <context>
@@ -3099,12 +4091,12 @@ However, it could not be opened automatically -- you may need to open it yoursel
 <context>
     <name>WorkbenchFile</name>
     <message>
-        <source>File</source>
-        <translation type="vanished">ملف</translation>
-    </message>
-    <message>
         <source>Folder</source>
         <translation type="vanished">مجلد</translation>
+    </message>
+    <message>
+        <source>File</source>
+        <translation type="vanished">ملف</translation>
     </message>
 </context>
 <context>

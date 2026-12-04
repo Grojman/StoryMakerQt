@@ -1,6 +1,7 @@
 #include "BookFileService.h"
 
 #include "../../models/AppVersion.h"
+#include "../../models/BookFormatVersion.h"
 #include "../../models/Book.h"
 #include "../logger/Logger.h"
 
@@ -279,6 +280,7 @@ bool BookFileService::saveBook(const QString &sessionId, const QString &destinat
             bookJson = *parsed;
     }
     bookJson["appVersion"] = currentAppVersion();
+    bookJson[QLatin1String(BookFormatVersion::kBookJsonKey)] = BookFormatVersion::kCurrent;
 
     const QByteArray updatedBytes = toJsonBytes(bookJson);
     if (m_files.fileExists(bookJsonPath))

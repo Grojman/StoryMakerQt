@@ -32,6 +32,9 @@ public:
 
     const BookFileService::Session &fileSession() const { return m_fileSession; }
 
+    // Where the dated backups of this book's file are kept.
+    QString backupDirectory() const { return m_fileService.backupDirFor(m_fileSession.sourcePath); }
+
     // Per-book export/measurement settings (settings.ini inside this
     // session's content dir) -- see BookSettings.
     BookSettings &settings() { return m_settings; }

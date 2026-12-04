@@ -53,3 +53,24 @@ building speculatively before it's clear it's actually wanted.
 architecture work) map directly onto `QTextBlockFormat::PageBreak_AlwaysBefore`/
 `PageBreak_AlwaysAfter` (verified present and settable) -- confirms that
 design lines up with how Qt actually implements page breaks.
+
+## Book file format versions: a chain of one-step migrations
+
+Book files carry their own format number (`formatVersion` in `book.json`), separate from the app
+version, which only goes up when the layout inside the `.bkf` changes. Older formats are read by
+running one migration per version step (N → N + 1) up to the current one, rather than one
+converter per old format: adding a format is one new step, with no changes to the old ones.
+
+- **Old formats are upgraded, never written.** Keeping a reader *and* writer for every past format
+  would mean keeping every past set of model classes alive, and writing a newer book in an old
+  format would drop whatever that format cannot hold. Saving always writes the current format; the
+  original file survives in the dated backups `BookFileService::openBook()` takes. A "save as an
+  older format" would be a separate chain of lossy downgrade steps, to build only if asked for.
+- **Steps work on the raw files**, never through the model classes, so a released step keeps meaning
+  the same thing as the app changes around it. The 0 → 1 step (the old Windows app) therefore spells
+  out format 1's JSON field by field instead of going through `Book`/`Chapter` as the old importer
+  did.
+- **The file changes format only when the writer saves it.** Conversion happens on the session's
+  working copy after the writer agrees to it on open; the first save asks again, and autosave skips
+  books whose file is still in an older format. A book newer than the app is refused rather than
+  opened, since saving it would lose whatever the newer format holds.

@@ -90,6 +90,93 @@ public:
         Dashed,       // "— 1 —"
     };
 
+    // Where the page number goes. "Outside" means the outer corner: the
+    // right corner of a right-hand (odd) page, the left corner of a
+    // left-hand (even) one -- the usual place in a printed book.
+    enum class PdfPageNumberPosition
+    {
+        BottomCenter,
+        BottomOutside,
+        TopOutside,
+    };
+
+    // The line at the top of each text page. Left-hand pages get the first
+    // half of the pair, right-hand pages the second: TitleAndChapter puts
+    // the book title on the left and the current chapter on the right.
+    enum class PdfRunningHeads
+    {
+        None,
+        TitleAndChapter,
+        AuthorAndTitle,
+    };
+
+    // How the first paragraph of each chapter opens.
+    enum class PdfChapterOpening
+    {
+        Plain,
+        DropCap,   // a large first letter, sunk into the first lines
+        SmallCaps, // the first line set in small capitals
+    };
+
+    // The copyright page of a printed book's front matter (see
+    // PdfSettings::printFrontMatter). Kept with the PDF settings, not on
+    // Book: a printed edition has its own ISBN, separate from the e-book's
+    // (EpubSettings::isbn), and its own legal-deposit number.
+    struct PdfFrontMatter
+    {
+        // Free text, one line per line; empty means "(c) <year> <author>.
+        // All rights reserved." in the current language.
+        QString copyrightNotice;
+        QString edition;
+        QString isbn;
+        // e.g. Spain's "Depósito legal" number.
+        QString legalDeposit;
+        QString publisher;
+    };
+
+    // The separate wraparound cover file a print shop asks for: back
+    // cover, spine and front cover side by side, plus bleed on every edge.
+    // See PdfCoverExporter.
+    struct PdfCoverSettings
+    {
+        // Last location "Generate Cover PDF" wrote to (only the save
+        // dialog's starting suggestion, same as PdfSettings::outputPath).
+        QString outputPath;
+        // Paths into the book's images folder. An empty front image falls
+        // back to the book's own cover (CoverPage::imagePath()); if that is
+        // empty too, the front shows title/subtitle/author as text.
+        QString frontImagePath;
+        QString backImagePath;
+        QString backgroundColor = QStringLiteral("#ffffff");
+        QString textColor = QStringLiteral("#000000");
+        // Book::about() on the back cover.
+        bool showBackText = true;
+        bool showSpineText = true;
+        // Top-to-bottom is the English-language convention; much of
+        // continental Europe (Spain included) traditionally reads spines
+        // bottom-to-top.
+        bool spineTopToBottom = true;
+        // 0 = work it out from the page count and paperThicknessMm. A
+        // printer's own cover calculator is more exact: type its figure
+        // here to use it instead.
+        double spineWidthMm = 0.0;
+        // Thickness of one sheet (two pages). About 0.1 mm for 80 g/m²
+        // offset paper; cream/bulky paper is usually thicker.
+        double paperThicknessMm = 0.1;
+        // Printers won't print spine text below some width (6 mm is
+        // common); thinner spines are left blank.
+        double minSpineTextWidthMm = 6.0;
+        // Bleed around the whole cover. Separate from the interior's
+        // (PdfSettings::bleedMm): a cover nearly always needs it.
+        double bleedMm = 3.0;
+        // Keep a white box free on the back cover for the printer's ISBN
+        // barcode.
+        bool reserveBarcodeArea = true;
+        // Lowest acceptable resolution for cover images, checked by
+        // PrintPreflight. Covers are usually asked for at 250-300 dpi.
+        int minimumImageDpi = 250;
+    };
+
     struct PdfSettings
     {
         // Last location a "Generate PDF" actually wrote to -- PdfExportPage
@@ -106,7 +193,8 @@ public:
         // field, wired up a whole file-picker for it, and then never once
         // read it when actually rendering the PDF -- the cover page was
         // always the generic text fallback regardless), this one is
-        // genuinely rendered: see PdfExporter.
+        // genuinely rendered: see PdfExporter. Not used when
+        // printFrontMatter is on: a printed book's cover is a separate file.
         QString coverPath;
         // Whether to print "Created on <date>" on the cover, using
         // Book::createdAt() -- see this file's own doc comment on why the
@@ -114,15 +202,78 @@ public:
         // C# app's CreationDate was.
         bool showCreationDate = true;
 
+        // One of the QPageSize names PdfExportPage offers ("A4", "A5", ...)
+        // or "Custom", which uses customWidthMm x customHeightMm.
         QString pageFormat = QStringLiteral("A4");
+        double customWidthMm = 148.0;
+        double customHeightMm = 210.0;
         bool horizontal = false;
         PdfMargins margins;
+        // When on, margins.left is the inside margin (next to the spine)
+        // and margins.right the outside one, swapped on left-hand pages.
+        bool mirrorMargins = false;
+        // Extra paper around every edge that is trimmed off after printing,
+        // added to the page size. Printers usually ask for 3 mm when
+        // anything reaches the edge of the page.
+        double bleedMm = 0.0;
 
         // Points, matching the C# app's FirstLineIndent/Spacing units.
         double firstLineIndentPoints = 15.0;
         double paragraphSpacingPoints = 5.0;
 
+        // Print-book page order instead of a cover page: half-title,
+        // blank, title page, copyright page (see PdfFrontMatter), and
+        // conventional layouts for part, dedication and epigraph pages.
+        bool printFrontMatter = false;
+        PdfFrontMatter frontMatter;
+        // Every chapter (and other manuscript item) starts on a right-hand
+        // page, with a blank page inserted before it when needed.
+        bool chaptersStartOnRight = false;
+        // Add blank pages at the end until the page count is a multiple of
+        // this: 1 (off), 2 or 4.
+        int padPageCountTo = 1;
+        // Extra space above each chapter heading, at the top of its first page.
+        double chapterDropMm = 0.0;
+
         PdfPageNumberStyle pageNumberStyle = PdfPageNumberStyle::Dashed;
+        PdfPageNumberPosition pageNumberPosition = PdfPageNumberPosition::BottomCenter;
+        // No page number on the first page of each chapter -- the usual
+        // printed-book convention.
+        bool hidePageNumberOnChapterOpening = false;
+        PdfRunningHeads runningHeads = PdfRunningHeads::None;
+
+        // Inserts soft hyphens using the hyph_<language>.dic patterns found
+        // by Hyphenator, so justified lines don't open wide gaps.
+        bool hyphenate = false;
+        // A hyphenation dictionary code, e.g. "es" or "en_US".
+        QString hyphenationLanguage;
+        // Never leave a paragraph's first line alone at the bottom of a
+        // page, or its last line alone at the top of one; keep headings
+        // and scene breaks with the text after them.
+        bool widowOrphanControl = true;
+        // What a scene-break paragraph ("***", "* * *", "#", a Markdown
+        // rule, ...) is replaced with, centered. Empty = keep as written
+        // (still centered).
+        QString sceneBreakMark;
+        // No first-line indent on the paragraph right after a heading or
+        // a scene break -- the usual book convention.
+        bool noIndentAfterBreaks = false;
+        PdfChapterOpening chapterOpening = PdfChapterOpening::Plain;
+        int dropCapLines = 3;
+
+        // Writes PDF/X-4, the print-exchange standard (with an sRGB output
+        // intent), instead of a plain PDF.
+        bool pdfX4 = false;
+        // Black-and-white interior: every color is written as gray, and
+        // PrintPreflight warns about text that isn't pure black.
+        bool grayscale = false;
+        // Lowest page count the printer accepts for the chosen paper and
+        // binding, checked by PrintPreflight. 0 = don't check.
+        int minimumPageCount = 0;
+        // Lowest acceptable resolution for images inside the PDF.
+        int minimumImageDpi = 150;
+
+        PdfCoverSettings cover;
 
         PdfTextStyle titleStyle{ QStringLiteral("Georgia, serif"), 24, QStringLiteral("#333333"),
                                   QStringLiteral("center"), true, false };
@@ -255,3 +406,17 @@ BookSettings::PdfPageNumberStyle pdfPageNumberStyleFromString(const QString &str
 
 // User-facing label for a PdfPageNumberStyle, through the language system.
 QString pdfPageNumberStyleDisplayName(BookSettings::PdfPageNumberStyle style);
+
+// Same pattern for the other PDF enums: fixed tokens on disk, translated
+// labels for the UI.
+QString pdfPageNumberPositionToString(BookSettings::PdfPageNumberPosition position);
+BookSettings::PdfPageNumberPosition pdfPageNumberPositionFromString(const QString &str);
+QString pdfPageNumberPositionDisplayName(BookSettings::PdfPageNumberPosition position);
+
+QString pdfRunningHeadsToString(BookSettings::PdfRunningHeads heads);
+BookSettings::PdfRunningHeads pdfRunningHeadsFromString(const QString &str);
+QString pdfRunningHeadsDisplayName(BookSettings::PdfRunningHeads heads);
+
+QString pdfChapterOpeningToString(BookSettings::PdfChapterOpening opening);
+BookSettings::PdfChapterOpening pdfChapterOpeningFromString(const QString &str);
+QString pdfChapterOpeningDisplayName(BookSettings::PdfChapterOpening opening);

@@ -3,8 +3,11 @@
 #include "pages/mainpage/MainPage.h"
 #include "pages/bookworkspace/BookWorkspace.h"
 #include "services/appsettings/AppSettings.h"
+#include "services/bookformat/BookFormatMigrator.h"
 #include "services/booksession/BookSession.h"
+#include "widgets/BookFormatPrompts.h"
 
+#include <QApplication>
 #include <QCloseEvent>
 #include <QCoreApplication>
 #include <QDir>
@@ -28,16 +31,18 @@ MainWindow::MainWindow(FileTracker &fileTracker, AppSettings &appSettings, BookF
 
     m_mainPage = new MainPage(fileTracker, appSettings, bookFileService, themeManager, this);
     connect(m_mainPage, &MainPage::bookOpened, this, [this](const BookFileService::Session &session) {
-        if (enterBookWorkspace(session))
+        bool reported = false;
+        if (enterBookWorkspace(session, &reported))
             return;
         // Without this the session would stay locked for the rest of the run
         // ("already open") and its directory would be left behind to be
         // offered as crash recovery on the next launch.
         m_bookFileService.closeBook(session.sessionId);
-        QMessageBox::warning(this, tr("Cannot Open Book"),
-            tr("\"%1\" could not be loaded. If it was made with the old StoryMaker, "
-               "use \"Import\" on the main page to convert it.")
-                .arg(QFileInfo(session.sourcePath).fileName()));
+        if (!reported) {
+            QMessageBox::warning(this, tr("Cannot Open Book"),
+                tr("\"%1\" could not be loaded. The file may be damaged, or not a StoryMaker book.")
+                    .arg(QFileInfo(session.sourcePath).fileName()));
+        }
     });
 
     m_stack = new QStackedWidget(this);
@@ -45,11 +50,62 @@ MainWindow::MainWindow(FileTracker &fileTracker, AppSettings &appSettings, BookF
     setCentralWidget(m_stack);
 }
 
-bool MainWindow::enterBookWorkspace(const BookFileService::Session &session)
+bool MainWindow::prepareBookFormat(const BookFileService::Session &session, bool *alreadyReported, bool *converted,
+                                   QStringList *notes)
 {
+    const BookFormatMigrator &migrator = BookFormatMigrator::standard();
+    const int version = BookFormat::detectVersion(session.contentDir);
+
+    if (version == BookFormatVersion::kUnknown || version == migrator.currentVersion())
+        return true;
+
+    if (alreadyReported)
+        *alreadyReported = true;
+
+    if (version > migrator.currentVersion() || !migrator.canMigrateFrom(version)) {
+        BookFormatPrompts::showTooNew(this, session.sourcePath, version);
+        return false;
+    }
+
+    if (!BookFormatPrompts::confirmConversionOnOpen(this, session.sourcePath, version,
+                                                    migrator.stepDescriptions(version),
+                                                    m_bookFileService.backupDirFor(session.sourcePath)))
+        return false;
+
+    QApplication::setOverrideCursor(Qt::WaitCursor);
+    const BookFormatMigrator::Result result = migrator.migrate(session.contentDir);
+    QApplication::restoreOverrideCursor();
+
+    if (!result.success) {
+        BookFormatPrompts::showConversionFailed(this, session.sourcePath, result.errorMessage);
+        return false;
+    }
+
+    if (alreadyReported)
+        *alreadyReported = false;
+    *converted = true;
+    *notes = result.warnings;
+    return true;
+}
+
+bool MainWindow::enterBookWorkspace(const BookFileService::Session &session, bool *alreadyReported)
+{
+    if (alreadyReported)
+        *alreadyReported = false;
+
+    bool converted = false;
+    QStringList conversionNotes;
+    if (!prepareBookFormat(session, alreadyReported, &converted, &conversionNotes))
+        return false;
+
     auto bookSession = BookSession::load(m_bookFileService, session);
     if (!bookSession)
         return false;
+
+    if (converted && bookSession->book().title().trimmed().isEmpty()) {
+        // The old app's title was optional; the file name stands in for it.
+        bookSession->book().setTitle(QFileInfo(session.sourcePath).completeBaseName());
+    }
 
     if (m_workspace) {
         m_workspace->session().close();
@@ -65,6 +121,13 @@ bool MainWindow::enterBookWorkspace(const BookFileService::Session &session)
     m_stack->addWidget(m_workspace);
     m_stack->setCurrentWidget(m_workspace);
     updateWindowTitle();
+
+    if (converted) {
+        // The conversion only exists in the working copy: closing now asks
+        // whether to save it, like any other change.
+        m_workspace->session().markDirty();
+        BookFormatPrompts::showConversionNotes(this, session.sourcePath, conversionNotes);
+    }
     return true;
 }
 
@@ -96,6 +159,8 @@ bool MainWindow::resolveUnsavedChanges()
         return false;
     if (choice == QMessageBox::Discard)
         return true;
+    if (!m_workspace->confirmFormatChangeBeforeSave())
+        return false;
     if (m_workspace->session().save())
         return true;
 
@@ -163,7 +228,8 @@ bool MainWindow::offerCrashRecovery()
             continue;
 
         const auto session = m_bookFileService.adoptUnclosedSession(unclosed.sessionId);
-        if (session && enterBookWorkspace(*session)) {
+        bool reported = false;
+        if (session && enterBookWorkspace(*session, &reported)) {
             // Whatever is in the recovered session was never written to the
             // book file -- it stays pending until the writer saves.
             m_workspace->session().markDirty();
@@ -175,9 +241,11 @@ bool MainWindow::offerCrashRecovery()
         // only copy of the work, and it will be offered again next launch.
         if (session)
             m_bookFileService.releaseSession(session->sessionId);
-        QMessageBox::warning(this, tr("Recover Unsaved Work"),
-            tr("That session could not be recovered. Its files were left in place at:\n%1")
-                .arg(QDir::toNativeSeparators(m_bookFileService.sessionDirectory(unclosed.sessionId))));
+        if (!reported) {
+            QMessageBox::warning(this, tr("Recover Unsaved Work"),
+                tr("That session could not be recovered. Its files were left in place at:\n%1")
+                    .arg(QDir::toNativeSeparators(m_bookFileService.sessionDirectory(unclosed.sessionId))));
+        }
     }
     return false;
 }

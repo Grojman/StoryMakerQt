@@ -154,7 +154,8 @@ public:
     // Compresses the session's content directory and writes it out to
     // `destinationPath` (the original path for a normal save, a different
     // one for "save as"/export), replacing whatever is already there. Also
-    // re-stamps book.json with the app's current version.
+    // re-stamps book.json with the app's current version and book format
+    // version (BookFormatVersion::kCurrent).
     bool saveBook(const QString &sessionId, const QString &destinationPath);
 
     // Deletes the session's temporary directory. This is what marks a

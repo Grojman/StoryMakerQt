@@ -31,7 +31,7 @@ that one is a running log of specific calls made before the code existed.
 9. [Theming](#theming)
 10. [Internationalization (i18n)](#internationalization-i18n)
 11. [Export pipeline: PDF and EPUB](#export-pipeline-pdf-and-epub)
-12. [Legacy import](#legacy-import)
+12. [Book format versions and legacy import](#book-format-versions-and-legacy-import)
 13. [Logging](#logging)
 14. [Build system, project layout, and translation workflow](#build-system-project-layout-and-translation-workflow)
 15. [Known gaps and deliberately-out-of-scope features](#known-gaps-and-deliberately-out-of-scope-features)
@@ -107,7 +107,7 @@ book's central throughline as the first entry of its subplot list, distinguished
 subplot only by a hardcoded empty title — nothing stopped a user from deleting or reordering it
 away. `Book` gives it its own field (with its own `Subplot::Status`) precisely to remove that
 footgun. `LegacyProjectImporter` re-derives this from the old convention on import (see
-[Legacy import](#legacy-import)).
+[Book format versions and legacy import](#book-format-versions-and-legacy-import)).
 
 **Why `Note` has no visible "position" concept beyond `xFraction`/`yFraction`.** A note's board
 position is stored as a *fraction* of the notes board's on-screen size at the time it was last
@@ -631,7 +631,7 @@ using Qt Linguist). **Never ship a change that adds a new `tr()` call without al
 `<translation type="unfinished"></translation>` entry it produces** — an empty/unfinished entry
 falls back to the English source text at runtime with no error or warning, which is exactly how a
 translation gap goes unnoticed (this happened for real with `LegacyProjectImporter`'s messages the
-first time it was added — see [Legacy import](#legacy-import) below — and, independently, with
+first time it was added — see [Book format versions and legacy import](#book-format-versions-and-legacy-import) below — and, independently, with
 `ThemeEditorDialog`'s 14 palette-role labels having always used the non-extractable `tr(variable)`
 pattern described above).
 
@@ -698,24 +698,87 @@ metadata), and genuinely honors `appendIndex`/`coverPath`/`Interstitial::pageBre
 `pageBreakAfter()`/`includeInTableOfContents()` — all modeled in the old app (or, for the page
 breaks, only in this rewrite's own `Interstitial`) but never actually consumed by anything.
 
-## Legacy import
+## Book format versions and legacy import
 
-`LegacyProjectImporter` (`src/services/legacyimport/`), wired to a button on `MainPage`, converts a
-`.bkf` saved by the old C#/WPF/WebView2 app into this app's format. The two formats share nothing
-but the outer "it's a zip" convention — there is no schema for the old format beyond its own
-source, so the conversion logic was reverse-engineered directly from `ProyectManager.cs`/
-`ChunkProcessor.cs`/`DataParser.cs` and the field layouts each `client/<feature>/*.js` file actually
-sends over the wire (the *only* place the true per-group field order is defined — the C# side only
-ever treats a header's fields as an opaque `object[]`).
+### Versions and the migration chain
+
+What is inside a `.bkf` has a version number of its own, separate from the app version: a whole
+number in `book.json` under `formatVersion` (`src/models/BookFormatVersion.h`). It only goes up
+when the layout changes. `0` is the old C#/WPF/WebView2 app's layout (a `metadata` file and chunk
+files, no `book.json`); `1` is this app's first JSON layout. Books saved before the number existed
+have no `formatVersion` and are read as `1`. Every save writes `BookFormatVersion::kCurrent`
+(`Book::toJson()` and `BookFileService::saveBook()`).
+
+`BookFormatMigrator` (`src/services/bookformat/`) brings an extracted book up to the current
+version by running one `BookFormatMigration` per version step, in order: a book in format 2 opened
+by an app that writes format 5 goes 2→3, 3→4, 4→5. Each step only knows its own version and the
+next, so adding a format means adding one step and never touching the old ones:
+
+1. Bump `BookFormatVersion::kCurrent`.
+2. Write a `BookFormatMigration` subclass whose `fromVersion()` is the previous version, under
+   `src/services/bookformat/migrations/`.
+3. Register it in `BookFormatMigrator::standard()`.
+4. Add a test that converts a real file of the previous version.
+
+Rules for steps:
+
+- **Raw files only.** A step reads and writes the files in the content directory itself (JSON,
+  folders), never through `Book`/`Chapter`/the other model classes: those change as the app does,
+  and a step written against them would quietly start producing some later layout instead of the
+  one it claims to. A released step is a frozen description of one version change and is never
+  edited.
+- **No version stamping.** The migrator writes `formatVersion` after each step succeeds.
+- **Fail, don't guess.** Return false with a message the writer can read; record anything carried
+  over inexactly in `warnings` (shown after opening).
+
+The migrator copies the content directory to `<content>.migrating`, runs every step there, and only
+then swaps it in (`<content>.previous` is removed after). A failing step, or the app dying halfway,
+leaves the working copy exactly as it was.
+
+### Where it runs, and what the writer sees
+
+`MainWindow::enterBookWorkspace()` — the one path every open goes through (the file list, a file
+passed on the command line, crash recovery) — checks the extracted book's version before
+`BookSession::load()`:
+
+- **Older format:** `BookFormatPrompts::confirmConversionOnOpen()` explains that the book will be
+  converted, that the file itself only changes when saved, who will no longer be able to open it
+  afterwards, and where the backup `openBook()` just took is. Declining closes the session; nothing
+  changed. Accepting converts the working copy, marks the session dirty and shows any conversion
+  notes.
+- **Newer format than this build knows:** `BookFormatPrompts::showTooNew()` refuses to open it (a
+  newer layout could be lost by saving it with an older reader) and offers the website.
+- **Unknown:** left to `BookSession::load()`, which fails as before.
+
+Saving is where the file actually changes format, so `BookWorkspace::save()` reads the version of
+the `.bkf` on disk (`BookFormat::detectArchiveVersion()`, read once and then tracked). While it is
+older than `kCurrent`, a manual save first asks (`confirmConversionOnSave()`) and an **autosave does
+nothing** — a file should never change format behind the writer's back. `MainWindow`'s
+save-before-closing prompt asks the same question. Reading the file rather than remembering what
+was converted also covers a session recovered after a crash, whose content was converted but never
+saved.
+
+### Format 0 → 1: the old StoryMaker for Windows
+
+`LegacyToJsonMigration` converts a `.bkf` saved by the old C#/WPF/WebView2 app. Opening such a book
+converts it like any older format; `LegacyProjectImporter` (the "Import a book from the old
+StoryMaker" button on `MainPage`) runs the same step on a temporary copy and zips the result to a
+new file, for writers who want to keep the original usable by the old app.
+
+The two formats share nothing but the outer "it's a zip" convention — there is no schema for the
+old format beyond its own source, so the conversion logic was reverse-engineered directly from
+`ProyectManager.cs`/`ChunkProcessor.cs`/`DataParser.cs` and the field layouts each
+`client/<feature>/*.js` file actually sends over the wire (the *only* place the true per-group field
+order is defined — the C# side only ever treats a header's fields as an opaque `object[]`).
 
 Old format, briefly: a line-oriented `metadata` file (`GroupID`/`MetadataID` name, `//`, then
 either a scalar value or a list of `id⟐field0⟐field1⟐...` headers joined by `⟑`), plus one raw
 UTF-8 "chunk" file per data group (chapters/characters/locations/notesboard/chronology/plotboard/
 workbench) holding each item's larger text fields back-to-back, with a trailing
-`|id:offset-id:offset-...` pointer table. `LegacyProjectImporter` re-implements *read-only* parsing
-of both (it never needs `ChunkProcessor`'s mutation methods, since it only ever reads an old file,
-never writes one), then builds the destination book using this app's own
-`BookFileService`/`BookSession`/`Book` machinery end-to-end — it never hand-writes JSON itself.
+`|id:offset-id:offset-...` pointer table. The step re-implements *read-only* parsing of both, reads
+everything into memory, clears the old files away (several old names — `chapters`, `workbench` — are
+plain files where format 1 needs folders), renames `imgs/` to `images/`, and writes format 1 field
+by field, as that format was when this app first shipped.
 
 Field mapping (metadata header fields, in order) — see the class's `.cpp` for the authoritative,
 fully-commented version:
@@ -735,7 +798,7 @@ Notable conversions:
 - **Rich text**: every old `contenteditable` HTML field converts to Markdown via the same
   `QTextDocument::setHtml()` + `toMarkdown()` round-trip already chosen for this app's own editor
   (see `decisions.md`) — reused rather than inventing a second HTML→Markdown path.
-- **Chapters**: always get `includedInChronology = true` on import, since the old app's chronology
+- **Chapters**: always get `includedInChronology = true`, since the old app's chronology
   page always plotted every chapter unconditionally — there was no per-chapter opt-out to
   preserve, so this reproduces that behavior faithfully under the new explicit flag.
 - **Plots**: the first PLOTS header (if any) becomes `Book::mainPlotSummary()`; the rest become
@@ -746,12 +809,12 @@ Notable conversions:
   Character/Location need no rewriting.
 - **Note positions**: best-effort only. The old board recorded raw, unbounded pixel coordinates
   with no fixed reference size ever established (the old app's window was always maximized) — the
-  importer divides by a fixed, documented assumed reference size (1600×900) to produce a fraction,
+  step divides by a fixed, documented assumed reference size (1600×900) to produce a fraction,
   which lands notes in roughly the right relative spot, not an exact one; this is surfaced to the
   user as a warning after a successful import, not hidden.
 - **Cover image**: `PdfSettings.CoverPath` in the old format is a raw filesystem path chosen via a
   native dialog, never actually copied into the old archive — if that path still exists on the
-  machine running the import, it's copied in and set as the new book's cover; otherwise it's
+  machine doing the conversion, it's copied in and set as the new book's cover; otherwise it's
   skipped with a warning, not treated as a failure.
 - **Explicitly not imported** (old app never had, or never actually persisted, the underlying
   data — reported to the user as informational warnings rather than silently vanishing): word
@@ -760,12 +823,6 @@ Notable conversions:
   just unmapped here), character/location field templates (no such concept existed), interstitials
   (no such concept existed), and `Subplot.linkedCharacterIds`/`Status` (no such fields existed on
   the old `Subplot`; imported subplots start with `status = Planned` and no linked characters).
-
-The importer builds the destination book via the exact same sequence `MainPage::onCreateBookClicked()`
-+ `BookSession::load()`/`save()` already use (`createBook()` → `openBook()` → `BookSession::load()`
-→ mutate the in-memory `Book` → `save()` → `close()`), so it can never drift out of sync with how a
-book is normally created and populated — there is no separate "import format" the rest of the app
-needs to know about.
 
 *(A note for future maintainers: when this importer was first added, its user-facing error/warning
 strings were correctly wrapped in `tr()`, but the `.ts` catalogs simply hadn't been regenerated and
